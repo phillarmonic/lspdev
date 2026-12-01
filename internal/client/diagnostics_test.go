@@ -3,7 +3,9 @@ package client_test
 import (
 	"context"
 	"encoding/json/jsontext"
+	json "encoding/json/v2"
 	"io"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"testing/synctest"
@@ -127,10 +129,21 @@ func TestPullUnchangedKeepsDiagnostics(t *testing.T) {
 }
 
 func TestWorkspacePullStreamsPartialResults(t *testing.T) {
-	var partials int
+	// Indexing reports three work-done progress notifications on its own, so
+	// count only the progress that carries a partial result.
+	var partials atomic.Int64
 	c := start(t, client.Config{OnNotification: func(m *jsonrpc.Message) {
-		if m.Method == "$/progress" {
-			partials++
+		if m.Method != "$/progress" {
+			return
+		}
+		var p struct {
+			Token any `json:"token"`
+		}
+		if err := json.Unmarshal(m.Params, &p); err != nil {
+			return
+		}
+		if token, ok := p.Token.(string); ok && strings.HasPrefix(token, "lspdev/partial/") {
+			partials.Add(1)
 		}
 	}})
 	ctx := timeout(t)
@@ -144,7 +157,7 @@ func TestWorkspacePullStreamsPartialResults(t *testing.T) {
 	if err := c.DidOpen(ctx, other, "lab", "let a = 1\n"); err != nil {
 		t.Fatal(err)
 	}
-	before := partials
+	before := partials.Load()
 	entries, err := c.PullWorkspaceDiagnostics(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -152,8 +165,8 @@ func TestWorkspacePullStreamsPartialResults(t *testing.T) {
 	if len(entries) != 2 || entries[0].Source != diagstore.Workspace || entries[1].Source != diagstore.Workspace {
 		t.Fatalf("entries = %+v", entries)
 	}
-	if partials-before != 2 {
-		t.Fatalf("saw %d partial results, want one per document", partials-before)
+	if saw := partials.Load() - before; saw != 2 {
+		t.Fatalf("saw %d partial results, want one per document", saw)
 	}
 	again, err := c.PullWorkspaceDiagnostics(ctx)
 	if err != nil {
