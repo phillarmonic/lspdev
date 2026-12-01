@@ -101,9 +101,17 @@ func TestBenchCleanServerWithinBudgetAndBaseline(t *testing.T) {
 		}
 	}
 	// A slow hover regresses against that baseline even with no budget.
+	// Startup is compared before every method, so jitter on this single run
+	// can put it ahead of hover in the list; look for hover anywhere.
 	slow := testkit.LabSpec(t, "slow.hover").Argv
 	code, out = bench(t, append([]string{"--runs", "1", "--baseline", base, "--budget", "textDocument/hover=1s", benchSuite, "--"}, slow...)...)
-	if code != 50 || len(out.Result.Regressions) == 0 || out.Result.Regressions[0].Metric != "textDocument/hover" {
+	hoverRegressed := false
+	for _, g := range out.Result.Regressions {
+		if g.Metric == "textDocument/hover" {
+			hoverRegressed = true
+		}
+	}
+	if code != 50 || !hoverRegressed {
 		t.Fatalf("exit %d: %+v", code, out.Result.Regressions)
 	}
 }
