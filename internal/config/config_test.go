@@ -48,7 +48,7 @@ func TestParseSample(t *testing.T) {
 		t.Fatalf("profile = %+v", p)
 	}
 	p = f.Resolve(p)
-	if p.Cwd != "/w" || p.Root != filepath.FromSlash("/w/testdata/project") {
+	if p.Cwd != filepath.FromSlash("/w") || p.Root != filepath.FromSlash("/w/testdata/project") {
 		t.Fatalf("resolved = %+v", p)
 	}
 	r, err := f.Profile("remote")
