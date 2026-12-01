@@ -3,6 +3,7 @@ package watch
 import (
 	"context"
 	"errors"
+	"path/filepath"
 	"sync"
 	"testing"
 	"testing/synctest"
@@ -142,7 +143,7 @@ func TestSkipIgnoresThePromotedArtifact(t *testing.T) {
 		ctx, cancel := context.WithCancel(t.Context())
 		defer cancel()
 		go func() {
-			_ = Loop{Source: src, Build: b.build, Skip: map[string]bool{"/w/server": true}}.Run(ctx)
+			_ = Loop{Source: src, Build: b.build, Skip: map[string]bool{filepath.Join(filepath.FromSlash("/w"), "server"): true}}.Run(ctx)
 		}()
 		if err := src.Send(ctx, Event{Root: "/w", Path: "server", Op: OpCreate}); err != nil {
 			t.Fatal(err)
