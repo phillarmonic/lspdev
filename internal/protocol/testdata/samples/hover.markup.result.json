@@ -1,0 +1,8 @@
+{
+  "method": "textDocument/hover",
+  "part": "result",
+  "value": {
+    "contents": {"kind": "markdown", "value": "```go\nfunc main()\n```"},
+    "range": {"start": {"line": 3, "character": 5}, "end": {"line": 3, "character": 9}}
+  }
+}

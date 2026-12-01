@@ -1,0 +1,9 @@
+{
+  "method": "textDocument/codeAction",
+  "part": "params",
+  "value": {
+    "textDocument": {"uri": "file:///work/project/main.go"},
+    "range": {"start": {"line": 2, "character": 1}, "end": {"line": 2, "character": 6}},
+    "context": {"diagnostics": [], "only": ["quickfix"], "triggerKind": 1}
+  }
+}

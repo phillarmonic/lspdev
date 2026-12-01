@@ -1,0 +1,3 @@
+função   dobro(inteiro $n):inteiro{
+retorne $n*2;
+}

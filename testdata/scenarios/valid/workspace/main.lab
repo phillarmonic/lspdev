@@ -1,0 +1,2 @@
+let {|x_def}x = 1
+let y = {|x_use}x + 1

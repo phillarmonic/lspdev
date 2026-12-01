@@ -1,0 +1,9 @@
+fn {[sig}greet(name: str) -> str{sig]} {
+    let msg = "héllo, " + {|arg}name;
+    {[ret}return msg{ret]};
+}
+
+fn main() {
+    // literal {{|braces} survive the escape
+    greet("🎉{|after_emoji}")
+}

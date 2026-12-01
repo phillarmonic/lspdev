@@ -1,0 +1,34 @@
+# A single-file quick fix: pick the fix for an undefined name, apply it,
+# and compare the workspace with the golden tree.
+schema_version: 1
+name: quick fix
+target: {command: [go, run, ../../servers/lablsp]}
+spec: [3.17, "3.18"]
+client_profiles: [minimal, vscode]
+workspace:
+  files:
+    main.lab: |
+      let y = {[z}z{z]} + 1
+    other.lab: |
+      let w = 2
+cases:
+  - name: define an undefined name
+    steps:
+      - diagnostics: {doc: main.lab}
+        assert:
+          - diagnostics:
+              exact: true
+              items: [{range: z, code: undefined}]
+      - code_action:
+          doc: main.lab
+          range: z
+          select: {code: undefined}
+          apply: true
+        assert:
+          - equals: "Define z"
+            path: $.title
+          - after: golden/define-z
+          - files: {main.lab: golden/define-z/main.lab}
+      - diagnostics: {doc: main.lab}
+        assert:
+          - diagnostics: {exact: true}

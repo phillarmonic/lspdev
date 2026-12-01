@@ -1,0 +1,37 @@
+schema_version: 2
+name: ""
+target:
+  command: ["lablsp", "--token=${secrets.missing}", "${nobody}"]
+spec: ["3.16", "3.17", "3.17"]
+client_profiles: [emacs]
+variables:
+  1bad: x
+  greeting: "hi ${secrets.token}"
+  token: clash
+secrets:
+  token: {from_env: ""}
+conformance:
+  fail_on: fatal
+  allow: [SEM-002]
+settings: [1, 2]
+defaults:
+  timeout: -5s
+  settle: soon
+markers:
+  open: "<<"
+workspace:
+  files:
+    a.lab: "let a = 1\n"
+cases:
+  - name: names
+    steps:
+      - hover: {doc: a.lab, at: {line: 0, character: 4}}
+        assert:
+          - {matches: "${later}"}
+        capture:
+          - {name: greeting, path: $.a}
+          - {name: later, path: contents}
+          - {name: root_uri, path: $.b}
+      - hover: {doc: a.lab, at: {line: 0, character: 4}}
+        capture:
+          - {name: later, path: $.c}

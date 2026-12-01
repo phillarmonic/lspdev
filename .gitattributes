@@ -1,0 +1,11 @@
+# Default: LF in the repo and in working trees on every OS.
+* text=auto eol=lf
+
+# Windows-only scripts stay CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Document fixtures keep their mixed CRLF, CR, and LF line breaks byte for byte.
+internal/document/testdata/*.txt -text
+internal/fixture/testdata/* -text

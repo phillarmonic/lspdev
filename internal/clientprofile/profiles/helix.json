@@ -1,0 +1,141 @@
+{
+  "name": "helix",
+  "client": "Helix",
+  "release": "25.07.1",
+  "source": "https://github.com/helix-editor/helix/blob/25.07.1/helix-lsp/src/client.rs",
+  "method": "Transcribed from Client::initialize at the 25.07.1 tag, as helix-lsp-types serializes it.",
+  "notes": [
+    "completionItem.snippetSupport follows the editor.lsp.snippets setting; this profile uses its default, true."
+  ],
+  "captured": "2026-11-26",
+  "capabilities": {
+    "workspace": {
+      "configuration": true,
+      "didChangeConfiguration": {
+        "dynamicRegistration": false
+      },
+      "workspaceFolders": true,
+      "applyEdit": true,
+      "symbol": {
+        "dynamicRegistration": false
+      },
+      "executeCommand": {
+        "dynamicRegistration": false
+      },
+      "inlayHint": {
+        "refreshSupport": false
+      },
+      "workspaceEdit": {
+        "documentChanges": true,
+        "resourceOperations": [
+          "create",
+          "rename",
+          "delete"
+        ],
+        "failureHandling": "abort",
+        "normalizesLineEndings": false
+      },
+      "didChangeWatchedFiles": {
+        "dynamicRegistration": true,
+        "relativePatternSupport": false
+      },
+      "fileOperations": {
+        "didRename": true,
+        "willRename": true
+      }
+    },
+    "textDocument": {
+      "completion": {
+        "completionItem": {
+          "snippetSupport": true,
+          "deprecatedSupport": true,
+          "tagSupport": {
+            "valueSet": [
+              1
+            ]
+          },
+          "insertReplaceSupport": true,
+          "resolveSupport": {
+            "properties": [
+              "documentation",
+              "detail",
+              "additionalTextEdits"
+            ]
+          }
+        },
+        "completionItemKind": {}
+      },
+      "hover": {
+        "contentFormat": [
+          "markdown"
+        ]
+      },
+      "signatureHelp": {
+        "signatureInformation": {
+          "documentationFormat": [
+            "markdown"
+          ],
+          "parameterInformation": {
+            "labelOffsetSupport": true
+          },
+          "activeParameterSupport": true
+        }
+      },
+      "rename": {
+        "dynamicRegistration": false,
+        "prepareSupport": true,
+        "honorsChangeAnnotations": false
+      },
+      "formatting": {
+        "dynamicRegistration": false
+      },
+      "codeAction": {
+        "codeActionLiteralSupport": {
+          "codeActionKind": {
+            "valueSet": [
+              "",
+              "quickfix",
+              "refactor",
+              "refactor.extract",
+              "refactor.inline",
+              "refactor.rewrite",
+              "source",
+              "source.organizeImports"
+            ]
+          }
+        },
+        "isPreferredSupport": true,
+        "disabledSupport": true,
+        "dataSupport": true,
+        "resolveSupport": {
+          "properties": [
+            "edit",
+            "command"
+          ]
+        }
+      },
+      "publishDiagnostics": {
+        "versionSupport": true,
+        "tagSupport": {
+          "valueSet": [
+            1,
+            2
+          ]
+        }
+      },
+      "inlayHint": {
+        "dynamicRegistration": false
+      }
+    },
+    "window": {
+      "workDoneProgress": true
+    },
+    "general": {
+      "positionEncodings": [
+        "utf-8",
+        "utf-32",
+        "utf-16"
+      ]
+    }
+  }
+}

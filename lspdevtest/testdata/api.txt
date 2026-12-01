@@ -1,0 +1,16 @@
+func Check(t *testing.T, opts ...Option) *CheckResult
+func Command(argv ...string) Option
+func InProcess(serve func(io.Reader, io.Writer) error) Option
+func Run(t *testing.T, pattern string, opts ...Option) *Result
+func TCP(addr string) Option
+func WithClientProfile(profiles ...string) Option
+func WithFailOn(severity string) Option
+func WithSettings(v any) Option
+func WithSpec(versions ...string) Option
+func WithUpdateGoldens(update bool) Option
+func WithWorkspace(dir string) Option
+type Case struct { Suite string Name string Client string Spec string Status string Reason string }
+type CheckResult struct { Violations []Violation }
+type Option func(*config)
+type Result struct { Cases []Case Passed int Failed int Skipped int }
+type Violation struct { Rule string Severity string Message string Method string Citation string Client string Spec string }

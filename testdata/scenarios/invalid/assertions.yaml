@@ -1,0 +1,39 @@
+schema_version: 1
+name: assertions
+target:
+  profile: lab
+workspace:
+  files:
+    a.lab: "let {|a}a = {[r}1{r]}\n"
+cases:
+  - name: asserts
+    steps:
+      - hover: {doc: a.lab, at: a}
+        assert:
+          - {equals: 1, contains: 1}
+          - {}
+          - {path: $.x, text: {contains: a}}
+          - {path: contents, exists: true}
+          - {matches: "("}
+          - {count: -1}
+          - {subset: 3}
+          - {text: {contains: a, matches: b}}
+          - {labels: {}}
+          - {files: {"/abs.lab": ""}}
+          - {diagnostics: {}}
+          - diagnostics:
+              items:
+                - {range: r, at: a, severity: fatal}
+                - {range: nope}
+          - {locations: [{doc: gone.lab, range: r}]}
+          - {latency: soon}
+          - {no_violations: false}
+          - {schema: 3}
+          - {contains: x, ignore: [$.a]}
+          - {equals: 1, ignore: [nope]}
+          - {labels: {order: [x], kinds: {x: widget}}}
+          - {symbols: [{name: "", kind: gadget, children: [{name: c, range: nope}]}]}
+          - {diagnostics: {items: [{tags: [shiny], message_matches: "[", related: [{doc: gone.lab}]}]}}
+      - workspace_symbol: {query: a}
+        assert:
+          - diagnostics: {items: [{at: a}]}

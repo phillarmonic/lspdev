@@ -1,0 +1,12 @@
+{
+  "name": "minimal",
+  "client": "lspdev minimal client",
+  "release": "lspdev (hand-written)",
+  "source": "internal/clientprofile/profiles/minimal.json in the lspdev repository",
+  "method": "Hand-written. Every capability is absent, which the spec says a server must read as unsupported.",
+  "notes": [
+    "Useful to check that a server still answers when the client advertises nothing beyond the required lifecycle."
+  ],
+  "captured": "2026-11-26",
+  "capabilities": {}
+}

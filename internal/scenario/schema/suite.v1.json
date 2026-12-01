@@ -1,0 +1,1442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://phillarmonic.github.io/lspdev/schemas/suite.v1.json",
+  "title": "lspdev scenario suite",
+  "description": "A YAML or JSON file of cases that drive a language server and assert on its answers. Schema version 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "target": {
+      "$ref": "#/$defs/target"
+    },
+    "spec": {
+      "$ref": "#/$defs/versions"
+    },
+    "client_profiles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "minimal",
+          "maximal",
+          "vscode",
+          "neovim",
+          "zed",
+          "lsp4ij",
+          "helix",
+          "all"
+        ]
+      }
+    },
+    "workspace": {
+      "$ref": "#/$defs/workspace"
+    },
+    "markers": {
+      "$ref": "#/$defs/markers"
+    },
+    "settings": {
+      "type": "object"
+    },
+    "init_options": {},
+    "variables": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "secrets": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/secret"
+      }
+    },
+    "defaults": {
+      "$ref": "#/$defs/defaults"
+    },
+    "conformance": {
+      "$ref": "#/$defs/conformance"
+    },
+    "budgets": {
+      "description": "Performance limits lspdev bench checks: \"metric[:stat]\" to a duration such as 200ms, or peak_rss to a size such as 512MiB. lspdev test ignores them.",
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "name",
+    "target",
+    "cases"
+  ],
+  "$defs": {
+    "duration": {
+      "type": "string",
+      "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+    },
+    "jsonPath": {
+      "type": "string",
+      "pattern": "^\\$($|\\.|\\[)"
+    },
+    "doc": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/\\\\]",
+      "description": "A path relative to the workspace root, with / separators."
+    },
+    "versions": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/version"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/version"
+          }
+        }
+      ]
+    },
+    "version": {
+      "oneOf": [
+        {
+          "enum": [
+            "3.17",
+            "3.18",
+            "all"
+          ]
+        },
+        {
+          "enum": [
+            3.17,
+            3.18
+          ]
+        }
+      ]
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The server argv. Never run through a shell."
+        },
+        "tcp": {
+          "type": "string",
+          "pattern": ":[0-9]+$|:\\$\\{"
+        },
+        "cwd": {
+          "type": "string",
+          "minLength": 1
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "profile"
+          ]
+        },
+        {
+          "required": [
+            "command"
+          ]
+        },
+        {
+          "required": [
+            "tcp"
+          ]
+        }
+      ],
+      "dependentSchemas": {
+        "cwd": {
+          "required": [
+            "command"
+          ]
+        },
+        "env": {
+          "required": [
+            "command"
+          ]
+        }
+      }
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "markers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "open": {
+          "type": "string",
+          "minLength": 1
+        },
+        "close": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "open",
+        "close"
+      ]
+    },
+    "secret": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from_env": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "from_env"
+      ]
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "timeout": {
+          "$ref": "#/$defs/duration"
+        },
+        "settle": {
+          "$ref": "#/$defs/duration"
+        }
+      }
+    },
+    "conformance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fail_on": {
+          "enum": [
+            "error",
+            "warning",
+            "info",
+            "never"
+          ]
+        },
+        "allow": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^LSP-[A-Z]+-[0-9]{3}$"
+          }
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeout": {
+          "$ref": "#/$defs/duration"
+        },
+        "skip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "steps"
+      ]
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "open": {
+          "$ref": "#/$defs/openOp"
+        },
+        "change": {
+          "$ref": "#/$defs/changeOp"
+        },
+        "save": {
+          "$ref": "#/$defs/docOp"
+        },
+        "close": {
+          "$ref": "#/$defs/docOp"
+        },
+        "hover": {
+          "$ref": "#/$defs/positionOp"
+        },
+        "completion": {
+          "$ref": "#/$defs/completionOp"
+        },
+        "signature_help": {
+          "$ref": "#/$defs/positionOp"
+        },
+        "definition": {
+          "$ref": "#/$defs/positionOp"
+        },
+        "declaration": {
+          "$ref": "#/$defs/positionOp"
+        },
+        "type_definition": {
+          "$ref": "#/$defs/positionOp"
+        },
+        "implementation": {
+          "$ref": "#/$defs/positionOp"
+        },
+        "references": {
+          "$ref": "#/$defs/referencesOp"
+        },
+        "document_highlight": {
+          "$ref": "#/$defs/positionOp"
+        },
+        "document_symbol": {
+          "$ref": "#/$defs/docOp"
+        },
+        "workspace_symbol": {
+          "$ref": "#/$defs/workspaceSymbolOp"
+        },
+        "folding_range": {
+          "$ref": "#/$defs/docOp"
+        },
+        "semantic_tokens": {
+          "$ref": "#/$defs/docOp"
+        },
+        "document_link": {
+          "$ref": "#/$defs/docOp"
+        },
+        "code_lens": {
+          "$ref": "#/$defs/docOp"
+        },
+        "inlay_hint": {
+          "$ref": "#/$defs/rangeOp"
+        },
+        "prepare_rename": {
+          "$ref": "#/$defs/positionOp"
+        },
+        "rename": {
+          "$ref": "#/$defs/renameOp"
+        },
+        "formatting": {
+          "$ref": "#/$defs/formattingOp"
+        },
+        "code_action": {
+          "$ref": "#/$defs/codeActionOp"
+        },
+        "execute_command": {
+          "$ref": "#/$defs/executeCommandOp"
+        },
+        "diagnostics": {
+          "$ref": "#/$defs/diagnosticsOp"
+        },
+        "snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 0,
+          "description": "Record the server's capabilities and registrations as a snapshot."
+        },
+        "request": {
+          "$ref": "#/$defs/rawOp"
+        },
+        "notify": {
+          "$ref": "#/$defs/rawOp"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "capture": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/capture"
+          }
+        },
+        "assert": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assertion"
+          }
+        },
+        "expect_error": {
+          "$ref": "#/$defs/expectError"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "open"
+          ]
+        },
+        {
+          "required": [
+            "change"
+          ]
+        },
+        {
+          "required": [
+            "save"
+          ]
+        },
+        {
+          "required": [
+            "close"
+          ]
+        },
+        {
+          "required": [
+            "hover"
+          ]
+        },
+        {
+          "required": [
+            "completion"
+          ]
+        },
+        {
+          "required": [
+            "signature_help"
+          ]
+        },
+        {
+          "required": [
+            "definition"
+          ]
+        },
+        {
+          "required": [
+            "declaration"
+          ]
+        },
+        {
+          "required": [
+            "type_definition"
+          ]
+        },
+        {
+          "required": [
+            "implementation"
+          ]
+        },
+        {
+          "required": [
+            "references"
+          ]
+        },
+        {
+          "required": [
+            "document_highlight"
+          ]
+        },
+        {
+          "required": [
+            "document_symbol"
+          ]
+        },
+        {
+          "required": [
+            "workspace_symbol"
+          ]
+        },
+        {
+          "required": [
+            "folding_range"
+          ]
+        },
+        {
+          "required": [
+            "semantic_tokens"
+          ]
+        },
+        {
+          "required": [
+            "document_link"
+          ]
+        },
+        {
+          "required": [
+            "code_lens"
+          ]
+        },
+        {
+          "required": [
+            "inlay_hint"
+          ]
+        },
+        {
+          "required": [
+            "prepare_rename"
+          ]
+        },
+        {
+          "required": [
+            "rename"
+          ]
+        },
+        {
+          "required": [
+            "formatting"
+          ]
+        },
+        {
+          "required": [
+            "code_action"
+          ]
+        },
+        {
+          "required": [
+            "execute_command"
+          ]
+        },
+        {
+          "required": [
+            "diagnostics"
+          ]
+        },
+        {
+          "required": [
+            "snapshot"
+          ]
+        },
+        {
+          "required": [
+            "request"
+          ]
+        },
+        {
+          "required": [
+            "notify"
+          ]
+        }
+      ]
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "path": {
+          "$ref": "#/$defs/jsonPath"
+        }
+      },
+      "required": [
+        "name",
+        "path"
+      ]
+    },
+    "expectError": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "position": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "marker": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "marker"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "line": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "character": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "encoding": {
+              "enum": [
+                "utf-8",
+                "utf-16",
+                "utf-32"
+              ]
+            }
+          },
+          "required": [
+            "line",
+            "character"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "find": {
+              "type": "string",
+              "minLength": 1
+            },
+            "occurrence": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "offset": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "find"
+          ]
+        }
+      ]
+    },
+    "range": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "marker": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "marker"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "$ref": "#/$defs/position"
+            },
+            "end": {
+              "$ref": "#/$defs/position"
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "find": {
+              "type": "string",
+              "minLength": 1
+            },
+            "occurrence": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "find"
+          ]
+        }
+      ]
+    },
+    "docOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        }
+      },
+      "required": [
+        "doc"
+      ]
+    },
+    "openOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "language_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "doc"
+      ]
+    },
+    "changeOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "text": {
+          "type": "string"
+        },
+        "edits": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/textChange"
+          }
+        }
+      },
+      "required": [
+        "doc"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "required": [
+            "edits"
+          ]
+        }
+      ]
+    },
+    "textChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "range": {
+          "$ref": "#/$defs/range"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "range",
+        "text"
+      ]
+    },
+    "positionOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "at": {
+          "$ref": "#/$defs/position"
+        }
+      },
+      "required": [
+        "doc",
+        "at"
+      ]
+    },
+    "completionOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "at": {
+          "$ref": "#/$defs/position"
+        },
+        "trigger_character": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2
+        },
+        "resolve": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "doc",
+        "at"
+      ]
+    },
+    "referencesOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "at": {
+          "$ref": "#/$defs/position"
+        },
+        "include_declaration": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "doc",
+        "at"
+      ]
+    },
+    "renameOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "at": {
+          "$ref": "#/$defs/position"
+        },
+        "new_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "apply": {
+          "type": "boolean",
+          "description": "Apply the returned WorkspaceEdit to the workspace."
+        }
+      },
+      "required": [
+        "doc",
+        "at",
+        "new_name"
+      ]
+    },
+    "rangeOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "range": {
+          "$ref": "#/$defs/range"
+        }
+      },
+      "required": [
+        "doc"
+      ]
+    },
+    "formattingOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "range": {
+          "$ref": "#/$defs/range"
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tab_size": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "insert_spaces": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "doc"
+      ]
+    },
+    "codeActionOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "range": {
+          "$ref": "#/$defs/range"
+        },
+        "only": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "select": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "type": "string",
+              "minLength": 1
+            },
+            "preferred": {
+              "type": "boolean"
+            },
+            "code": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Pick an action that fixes a diagnostic with this code."
+            }
+          },
+          "minProperties": 1
+        },
+        "resolve": {
+          "type": "boolean"
+        },
+        "apply": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "doc",
+        "range"
+      ]
+    },
+    "workspaceSymbolOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "executeCommandOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arguments": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "command"
+      ]
+    },
+    "diagnosticsOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "mode": {
+          "enum": [
+            "push",
+            "pull"
+          ]
+        },
+        "settle": {
+          "$ref": "#/$defs/duration"
+        }
+      },
+      "required": [
+        "doc"
+      ]
+    },
+    "rawOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "params": {
+          "type": [
+            "object",
+            "array"
+          ]
+        }
+      },
+      "required": [
+        "method"
+      ]
+    },
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/jsonPath"
+        },
+        "equals": {},
+        "subset": {
+          "type": [
+            "object",
+            "array"
+          ]
+        },
+        "contains": {},
+        "matches": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exists": {
+          "type": "boolean"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "golden": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "$ref": "#/$defs/textAssert"
+        },
+        "diagnostics": {
+          "$ref": "#/$defs/diagnosticsAssert"
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locationExpect"
+          }
+        },
+        "labels": {
+          "$ref": "#/$defs/labelsAssert"
+        },
+        "files": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "schema": {
+          "type": [
+            "object",
+            "string"
+          ]
+        },
+        "range": {
+          "$ref": "#/$defs/range"
+        },
+        "latency": {
+          "$ref": "#/$defs/duration"
+        },
+        "no_violations": {
+          "const": true
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/symbolExpect"
+          }
+        },
+        "ignore": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/jsonPath"
+          }
+        },
+        "after": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A directory, relative to the suite, holding every file the workspace should have after the step."
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "equals"
+          ]
+        },
+        {
+          "required": [
+            "subset"
+          ]
+        },
+        {
+          "required": [
+            "contains"
+          ]
+        },
+        {
+          "required": [
+            "matches"
+          ]
+        },
+        {
+          "required": [
+            "exists"
+          ]
+        },
+        {
+          "required": [
+            "count"
+          ]
+        },
+        {
+          "required": [
+            "golden"
+          ]
+        },
+        {
+          "required": [
+            "schema"
+          ]
+        },
+        {
+          "required": [
+            "range"
+          ]
+        },
+        {
+          "required": [
+            "latency"
+          ]
+        },
+        {
+          "required": [
+            "no_violations"
+          ]
+        },
+        {
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "required": [
+            "diagnostics"
+          ]
+        },
+        {
+          "required": [
+            "locations"
+          ]
+        },
+        {
+          "required": [
+            "labels"
+          ]
+        },
+        {
+          "required": [
+            "symbols"
+          ]
+        },
+        {
+          "required": [
+            "files"
+          ]
+        },
+        {
+          "required": [
+            "after"
+          ]
+        }
+      ]
+    },
+    "textAssert": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "equals": {
+          "type": "string"
+        },
+        "contains": {
+          "type": "string",
+          "minLength": 1
+        },
+        "matches": {
+          "type": "string",
+          "minLength": 1
+        },
+        "golden": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "equals"
+          ]
+        },
+        {
+          "required": [
+            "contains"
+          ]
+        },
+        {
+          "required": [
+            "matches"
+          ]
+        },
+        {
+          "required": [
+            "golden"
+          ]
+        }
+      ]
+    },
+    "diagnosticsAssert": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnosticExpect"
+          }
+        },
+        "exact": {
+          "type": "boolean"
+        }
+      },
+      "minProperties": 1
+    },
+    "diagnosticExpect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "range": {
+          "$ref": "#/$defs/range"
+        },
+        "at": {
+          "$ref": "#/$defs/position"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "information",
+            "hint"
+          ]
+        },
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "message_matches": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "unnecessary",
+              "deprecated"
+            ]
+          }
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relatedExpect"
+          }
+        }
+      },
+      "not": {
+        "required": [
+          "range",
+          "at"
+        ]
+      }
+    },
+    "locationExpect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "range": {
+          "$ref": "#/$defs/range"
+        }
+      },
+      "required": [
+        "doc",
+        "range"
+      ]
+    },
+    "labelsAssert": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "order": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        },
+        "kinds": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minProperties": 1
+    },
+    "relatedExpect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "range": {
+          "$ref": "#/$defs/range"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "doc"
+      ]
+    },
+    "symbolExpect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail": {
+          "type": "string"
+        },
+        "range": {
+          "$ref": "#/$defs/range"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/symbolExpect"
+          }
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  }
+}

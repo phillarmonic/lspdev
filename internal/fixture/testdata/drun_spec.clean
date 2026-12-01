@@ -1,0 +1,8 @@
+version: 2.0
+
+task "build" means "Build the binary":
+  set $out to "bin/{$name}"
+  run "go build -o {$out} ./cmd/{$name}"
+
+task "test":
+  call task "build"

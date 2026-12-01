@@ -1,0 +1,2 @@
+literal $nome = "Ana"
+escreva($nome);

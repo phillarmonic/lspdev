@@ -1,0 +1,29 @@
+schema_version: 1
+name: steps
+target:
+  profile: lab
+workspace:
+  files:
+    a.lab: "let {|a}a = {[r}1{r]}\n"
+cases:
+  - name: same
+    steps:
+      - id: one
+        capture:
+          - {name: x, path: $.a}
+      - id: one
+        hover: {doc: a.lab, at: a}
+        save: {doc: a.lab}
+      - request: {method: shutdown}
+      - notify: {method: lab/x, params: "text"}
+      - code_action: {doc: a.lab, range: r, apply: true}
+      - code_action: {doc: a.lab, range: r, select: {}}
+      - change: {doc: a.lab, text: "x\n", edits: [{range: r, text: y}]}
+      - completion: {doc: a.lab, at: a, trigger_character: "::"}
+      - rename: {doc: a.lab, at: a, new_name: " "}
+      - diagnostics: {doc: a.lab, mode: pull, settle: 1s}
+      - diagnostics: {doc: a.lab, mode: poll}
+      - execute_command: {command: ""}
+  - name: same
+    timeout: forever
+    steps: []

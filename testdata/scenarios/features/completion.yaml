@@ -1,0 +1,31 @@
+# Completion and completion item resolve.
+schema_version: 1
+name: completion
+target: {command: [go, run, ../../servers/lablsp]}
+spec: [3.17, "3.18"]
+client_profiles: [minimal, vscode]
+workspace:
+  files:
+    main.lab: |
+      let x = 1
+      let y = 2
+      {|end}
+cases:
+  - name: names and the keyword
+    steps:
+      - completion: {doc: main.lab, at: end}
+        assert:
+          - labels:
+              include: [let, x, y]
+              exclude: [z]
+              kinds: {let: keyword, x: variable}
+          - count: 3
+            path: $.items
+  - name: resolve adds the definition
+    steps:
+      - completion: {doc: main.lab, at: end, resolve: true}
+        assert:
+          - contains: {label: x, detail: "let x = 1"}
+            path: $.items
+          - contains: {label: y, detail: "let y = 2"}
+            path: $.items

@@ -1,0 +1,22 @@
+# A bench workload: hovers on the lab language server, with the budgets
+# lspdev bench holds them to. lspdev test runs it as an ordinary suite.
+schema_version: 1
+name: hover bench
+target: {command: [go, run, ../servers/lablsp]}
+workspace:
+  files:
+    main.lab: |
+      let x = 1
+      let y = {|x_use}x + 2
+      y
+budgets:
+  textDocument/hover: 100ms
+  startup:p99: 5s
+cases:
+  - name: hover a few times
+    steps:
+      - hover: {doc: main.lab, at: x_use}
+        assert:
+          - text: {contains: "let x = 1"}
+      - hover: {doc: main.lab, at: x_use}
+      - hover: {doc: main.lab, at: {find: "y", occurrence: 2}}

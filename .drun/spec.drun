@@ -1,0 +1,83 @@
+# drun (do-run) CLI is a fast, semantic task runner with
+# its own powerful automation language. Effortless tasks, serious speed.
+# Learn more at https://github.com/phillarmonic/drun
+
+version: 2.0
+
+project "lspdev" version "0.1.0":
+	requires tools:
+		go
+		uv
+		# Pinned to the version ci.yml installs, so `xdrun lint` on a laptop
+		# reports what CI reports. A patch bump here is a deliberate change.
+		golangci-lint >= "2.15.0" <= "2.15.0" provision
+		gosec provision
+		govulncheck provision
+
+task "default" means "Show available project automation":
+	info "Run xdrun --list to inspect tasks"
+
+task "format" means "Format Go source files and apply go fix modernizers":
+	run "gofmt -w ."
+	run "go fix ./..."
+
+task "vet" means "Run Go static analysis":
+	run "go vet ./..."
+
+task "lint" means "Check formatting, go fix modernizers, and lint Go source":
+	run "test -z \"$(gofmt -l .)\""
+	run "test -z \"$(go fix -diff ./...)\""
+	run "golangci-lint run ./..."
+
+task "test" means "Run the Go test suite":
+	run "go test ./..."
+
+task "build" means "Build the lspdev binary into bin":
+	run "go build -trimpath -o bin/ ./cmd/lspdev"
+
+task "install" means "Install the lspdev CLI":
+	run "go install ./cmd/lspdev"
+
+task "security" means "Run vulnerability and source security checks":
+	run "govulncheck ./..."
+	run "gosec -severity high -confidence medium ./..."
+
+task "conformance" means "Fail when spec requirement coverage drops below the committed baseline":
+	run "go run ./cmd/lspdev coverage --summary --baseline testdata/coverage/baseline.json"
+
+task "docs" means "Serve documentation with live reload":
+	run "uv run zensical serve" attached
+
+task "docs:build" means "Build the documentation site":
+	run "uv run zensical build --clean --strict"
+
+task "graph" means "Refresh the project knowledge graph":
+	requires tools:
+		graphify
+	run "graphify update ."
+
+task "integration" means "Opt-in laboratory server tests":
+	info "Laboratory tests build and drive the in-repo LSP fixtures"
+	run "go test -tags integration -count=1 ./..."
+
+task "matrix" means "Run process, transport, URI, and CLI tests on this OS":
+	run "go test ./internal/process ./internal/transport ./internal/cli ./internal/version ./internal/errclass ./internal/render ./internal/document ./internal/app/session ./internal/assert ./internal/scenario/runner"
+
+task "pack" means "Build checksummed release archives into dist":
+	run "go run ./internal/release/cmd/pack"
+
+task "release-notes" means "Write the GitHub release body from the promoted changelog section":
+	requires $version as string matching semver_optional_v
+	set $release_version to "{$version without prefix 'v'}"
+	run "uv run --no-project python scripts/release_notes.py --version {$release_version} --out build/release-notes.md"
+	success "Release notes for {$release_version} written to build/release-notes.md"
+
+task "ci" mode "ci" means "Run all required project checks":
+	call task "vet"
+	call task "lint"
+	call task "test"
+	call task "conformance"
+	call task "build"
+	call task "security"
+	call task "docs:build"
+	success "All local verification tasks completed successfully."

@@ -1,0 +1,5 @@
+schema_version: 1
+name: missing directory
+target: {profile: lab}
+workspace: {dir: no-such-dir}
+cases: []

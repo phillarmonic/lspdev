@@ -1,0 +1,29 @@
+{
+  "method": "initialize",
+  "part": "params",
+  "value": {
+    "processId": 4242,
+    "clientInfo": {"name": "lspdev", "version": "0.1.0"},
+    "locale": "en",
+    "rootUri": "file:///work/project",
+    "rootPath": null,
+    "initializationOptions": {"lint": {"strict": true, "level": 2}, "tags": ["a", "b"], "ratio": 0.5},
+    "capabilities": {
+      "general": {"positionEncodings": ["utf-16", "utf-8"]},
+      "workspace": {
+        "applyEdit": true,
+        "workspaceEdit": {"documentChanges": true, "resourceOperations": ["create", "rename", "delete"]}
+      },
+      "textDocument": {
+        "hover": {"dynamicRegistration": false, "contentFormat": ["markdown", "plaintext"]},
+        "codeAction": {
+          "codeActionLiteralSupport": {"codeActionKind": {"valueSet": ["quickfix", "refactor"]}},
+          "resolveSupport": {"properties": ["edit"]}
+        },
+        "publishDiagnostics": {"relatedInformation": true, "tagSupport": {"valueSet": [1, 2]}, "versionSupport": true}
+      }
+    },
+    "trace": "off",
+    "workspaceFolders": null
+  }
+}

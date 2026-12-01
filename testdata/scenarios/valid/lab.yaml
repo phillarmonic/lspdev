@@ -1,0 +1,154 @@
+# A suite against the lab language server, with every part of the format.
+schema_version: 1
+name: lab basics
+description: Hover, navigation, completion, diagnostics, and a quick fix on the lab language.
+target:
+  command: [go, run, ../../servers/lablsp]
+  env:
+    LAB_TOKEN: ${secrets.token}
+spec: [3.17, "3.18"]
+client_profiles: [minimal, vscode]
+markers:
+  open: "{"
+  close: "}"
+workspace:
+  files:
+    main.lab: |
+      let {[def}{|x_def}x{def]} = 1
+      let y = {|x_use}x + {[undef}z{undef]}
+      {|end}y
+settings:
+  lab:
+    strict: true
+init_options:
+  trace: false
+variables:
+  greeting: hello
+secrets:
+  token:
+    from_env: LAB_TOKEN
+defaults:
+  timeout: 20s
+  settle: 300ms
+conformance:
+  fail_on: warning
+  allow: [LSP-SEM-002]
+cases:
+  - name: hover shows the definition
+    steps:
+      - open:
+          doc: main.lab
+          language_id: lab
+      - id: hover_x
+        hover: {doc: main.lab, at: x_use}
+        capture:
+          - {name: hover_text, path: $.contents.value}
+        assert:
+          - text: {contains: "let x = 1"}
+          - path: $.range
+            exists: true
+          - range: x_use
+          - latency: 2s
+          - no_violations: true
+          - schema:
+              type: object
+              required: [contents]
+      - hover: {doc: main.lab, at: {line: 0, character: 4, encoding: utf-16}}
+        assert:
+          - matches: ${hover_text}
+            path: $.contents.value
+  - name: navigation
+    steps:
+      - definition: {doc: main.lab, at: {find: "x +", offset: 0}}
+        assert:
+          - locations:
+              - {doc: main.lab, range: def}
+      - references:
+          doc: main.lab
+          at: x_def
+          include_declaration: true
+        assert:
+          - count: 2
+            path: $[*]
+      - document_symbol: {doc: main.lab}
+        assert:
+          - labels: {include: [x, y], order: [x, y], kinds: {x: variable}}
+          - symbols:
+              - {name: x, kind: variable, range: def}
+              - name: y
+          - golden: ../golden/symbols.json
+            ignore: ["$[*].detail"]
+      - rename: {doc: main.lab, at: x_def, new_name: renamed}
+        assert:
+          - files:
+              main.lab: ../golden/main.lab.renamed
+  - name: completion and diagnostics
+    timeout: 30s
+    steps:
+      - completion: {doc: main.lab, at: end, resolve: true}
+        assert:
+          - labels: {include: [x, y], exclude: [z]}
+      - diagnostics: {doc: main.lab, mode: push, settle: 500ms}
+        assert:
+          - diagnostics:
+              exact: true
+              items:
+                - {range: undef, severity: error, code: undefined, message: z}
+                - at: undef
+                  message_matches: "^z "
+                  tags: [unnecessary]
+                  related:
+                    - {doc: main.lab, range: def, message: defined}
+      - code_action:
+          doc: main.lab
+          range: undef
+          only: [quickfix]
+          select: {kind: quickfix}
+          resolve: true
+          apply: true
+        assert:
+          - files:
+              main.lab: ../golden/main.lab.fixed
+  - name: edits and raw messages
+    steps:
+      - change:
+          doc: main.lab
+          edits:
+            - range: {start: {line: 2, character: 0}, end: {line: 2, character: 1}}
+              text: x
+      - change:
+          doc: main.lab
+          text: |
+            let a = 1
+            {|a_use}a
+      - hover: {doc: main.lab, at: a_use}
+        assert:
+          - equals: null
+            path: $.range
+          - text: {golden: ../golden/hover-a.md}
+          - schema: ../schemas/hover.json
+      - formatting:
+          doc: main.lab
+          options: {tab_size: 2, insert_spaces: true}
+      - workspace_symbol: {query: ""}
+        assert:
+          - subset: [{name: a}]
+      - request:
+          method: textDocument/foldingRange
+          params: {textDocument: {uri: "${root_uri}/main.lab"}}
+        assert:
+          - contains: {startLine: 0}
+      - request: {method: lab/unknown}
+        expect_error: {code: -32601}
+      - notify:
+          method: $/setTrace
+          params: {value: off}
+      - execute_command:
+          command: lab.defineAll
+          arguments: ["${root_uri}/main.lab", "${greeting}"]
+      - save: {doc: main.lab}
+      - close: {doc: main.lab}
+  - name: not yet
+    skip: the lab has no inlay hints
+    steps:
+      - inlay_hint: {doc: main.lab}

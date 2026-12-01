@@ -1,0 +1,7 @@
+função saudação(literal $nome): literal {
+    retorne "Olá, " . $nome;
+}
+
+decimalzão $custo = 2.5;
+literal $mensagem = saudação("João");
+escreva($mensagem, $custo);

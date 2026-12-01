@@ -1,0 +1,234 @@
+[project]
+site_name = "lspdev"
+site_description = "Test a language server against the LSP 3.17 and 3.18 specifications: conformance checks, hover, diagnostics, and autofix scenarios from the command line or go test."
+site_url = "https://phillarmonic.github.io/lspdev/"
+repo_url = "https://github.com/phillarmonic/lspdev"
+repo_name = "phillarmonic/lspdev"
+copyright = "Copyright &copy; 2026 Phillarmonic Software"
+extra_css = [
+  "stylesheets/phillarmonic.css",
+  "stylesheets/shiki.css",
+  "assets/components/mermaid-panzoom/styles.css",
+]
+extra_javascript = [
+  "javascripts/shiki.mjs",
+  { path = "assets/components/mermaid-panzoom/index.js", type = "module" },
+]
+
+# The nav is generated from the docs tree: a new page is a new file, and no
+# shared nav list has to be edited when parallel work adds pages.
+
+[project.validation]
+invalid_links = true
+invalid_link_anchors = true
+
+[project.plugins.llmstxt]
+enabled = true
+markdown_description = "lspdev drives a Language Server Protocol server over stdio or TCP, checks every message against the official LSP 3.17 or 3.18 metaModel with spec-cited violations, and locks hover, diagnostics, completion, navigation, and autofix behaviour in declarative scenarios or go test."
+
+[project.plugins.llmstxt.sections]
+"Start here" = [
+  { "index.md" = "lspdev tests a language server against the LSP 3.17 and 3.18 specifications, with spec-cited conformance checks and declarative hover, diagnostics, and autofix scenarios." },
+  { "tutorials/first-check.md" = "Install lspdev, point it at a language server, and read the conformance report as text and as SARIF." },
+  { "tutorials/drun-language-server.md" = "Test the drun language server with an lspdev scenario suite and triage what the conformance checks report." },
+  { "tutorials/pog-language-server.md" = "Test the POG language server, whose identifiers carry accents, and check that every position is counted in UTF-16 code units." },
+  { "compare.md" = "lspdev compared with pytest-lsp, editor smoke testing, and a hand-rolled JSON-RPC client: what each does well and when to pick it." },
+  { "faq.md" = "Answers to common questions about lspdev: which servers it works with, how strict it is, false positives, safety, and what it does not do." },
+]
+"Guides" = [
+  { "guides/ai-agents.md" = "Give an agent stable JSON output and exit classes so it can verify language server changes." },
+  { "guides/autofixes.md" = "Apply code actions and renames to an in-memory workspace, compare the result with golden after-files, and assert on the raw edit." },
+  { "guides/bench.md" = "Measure startup, first diagnostics, per-method latency percentiles, and peak memory, and fail CI when a budget is exceeded or a baseline regresses." },
+  { "guides/check.md" = "Run the built-in probe battery against a language server and get a spec-cited conformance report." },
+  { "guides/client-profiles.md" = "Run checks and scenarios as VS Code, Neovim, Zed, LSP4IJ, Helix, or a minimal or maximal client." },
+  { "guides/diagnostics.md" = "Wait for publishDiagnostics or pull diagnostics and assert on ranges, severities, codes, and messages." },
+  { "guides/fuzz.md" = "Drive a server with seeded random sessions of edits, storms, stale positions, and huge documents, and shrink what breaks it to a reproducer suite." },
+  { "guides/github-actions.md" = "Install lspdev in CI and gate pull requests on conformance checks and scenarios." },
+  { "guides/go-testing.md" = "Run scenario suites and checks from go test, against a binary or a Go server in process." },
+  { "guides/inspect.md" = "Start a language server, run the initialize handshake, and print the capabilities it advertises." },
+  { "guides/positions.md" = "Address positions with inline markers, explicit line and character pairs, or text anchors, all UTF-16 aware." },
+  { "guides/proxy.md" = "Check a server while you use it: launch lspdev proxy from VS Code, Neovim, Zed, or a JetBrains IDE, record the session, and read violations on stderr." },
+  { "guides/recordings.md" = "Capture an LSP session with lspdev proxy, turn it into a scenario suite, or replay it against a new build and see which answers changed." },
+  { "guides/snapshots-and-diffs.md" = "Record a server's advertised interface and fail when a change alters it." },
+  { "guides/testing.md" = "Lock hover, completion, navigation, and diagnostics behaviour in YAML scenarios that run in CI." },
+  { "guides/transports.md" = "Launch a server on stdio, connect to one over TCP, or let lspdev listen and pass the port to the server." },
+  { "guides/troubleshooting.md" = "Diagnose spawn failures, connection timeouts, framing errors, and indeterminate results." },
+  { "guides/watch.md" = "Rebuild a server on every save, keep the last good binary, and see which cases a change broke or fixed." },
+]
+"Reference" = [
+  { "reference/assertions.md" = "How each scenario matcher compares: exact, subset, JSON path, schema, golden files, latency, conformance, and the LSP-aware matchers." },
+  { "reference/compatibility.md" = "Which LSP versions, transports, and platforms lspdev supports, and what is out of scope." },
+  { "reference/config.md" = "The lspdev configuration file: server commands, profiles, budgets, and defaults." },
+  { "reference/conformance-rules.md" = "Every conformance rule lspdev enforces, with its spec section, requirement ID, and severity." },
+  { "reference/documents.md" = "How lspdev counts positions in UTF-16, UTF-8, and UTF-32 and applies content changes, TextEdits, and WorkspaceEdits." },
+  { "reference/installation.md" = "Install lspdev with go install or from a checkout, verify the build, and pack a checksummed archive." },
+  { "reference/lspdevtest.md" = "Run, Check, targets, and options of the public lspdevtest Go package." },
+  { "reference/recording-format.md" = "The JSONL recording format: header, per-message entries, and redaction that keeps every position valid." },
+  { "reference/scenario-format.md" = "The YAML schema for lspdev scenario files: documents, steps, positions, and expectations." },
+  { "reference/scenario-steps.md" = "Every step a scenario can run, from hover and completion to navigation, rename, formatting, code actions, and commands." },
+  { "reference/shape-validation.md" = "How lspdev checks every message against the 3.17 or 3.18 metaModel, its violation kinds, and how it explains a value that fits no or-type branch." },
+  { "reference/snapshot-format.md" = "The deterministic file format for a language server's advertised interface." },
+  { "reference/wire.md" = "How lspdev reads and writes the LSP base protocol: framing, the anomalies it records with byte offsets, request correlation, cancellation, and timeouts." },
+  { "reference/spec-coverage.md" = "Which LSP 3.17 and 3.18 requirements lspdev checks today, and which it does not yet." },
+  { "reference/cli/index.md" = "The lspdev command line, its global flags, output conventions, and the exit classes every command returns." },
+  { "reference/cli/actions.md" = "List the code actions a language server offers at a range, and apply one in memory with a unified diff." },
+  { "reference/cli/bench.md" = "Run a suite or the check battery repeatedly and report percentiles and memory against budgets and a baseline, exiting 50 when over." },
+  { "reference/cli/check.md" = "Run the zero-authoring conformance probe battery." },
+  { "reference/cli/coverage.md" = "Report spec requirement coverage." },
+  { "reference/cli/diagnostics.md" = "Open files and print the diagnostics a language server reports for them." },
+  { "reference/cli/diff.md" = "Compare a snapshot with another or a live server, and exit 40 when the interface changed." },
+  { "reference/cli/fuzz.md" = "Fuzz a server, detect crashes, hangs, violations, and unsettled diagnostics, and write a shrunk reproducer suite." },
+  { "reference/cli/hover.md" = "Print the hover a language server returns at a position." },
+  { "reference/cli/inspect.md" = "Print the capabilities a language server advertises." },
+  { "reference/cli/proxy.md" = "Pass an editor's session through byte for byte, record it, and report conformance violations on stderr or to a file." },
+  { "reference/cli/record.md" = "Convert a recording into a scenario suite with workspace fixtures and an equals assertion on every recorded answer." },
+  { "reference/cli/replay.md" = "Send a recording's client messages to a server again and report every answer that differs, with exit class 30." },
+  { "reference/cli/request.md" = "Send one LSP request and print the result." },
+  { "reference/cli/rules.md" = "List conformance rules." },
+  { "reference/cli/snapshot.md" = "Write a deterministic snapshot of a server's capabilities and settled registrations." },
+  { "reference/cli/test.md" = "Run declarative scenario suites against a language server, across a client profile and LSP version matrix, with conformance observing, and report as text, JSON, or JUnit." },
+  { "reference/cli/version.md" = "Print the lspdev build identity." },
+  { "reference/cli/watch.md" = "Rebuild a server on change, promote only good builds, and rerun suites or check." },
+]
+"Contributing" = [
+  { "contributing/index.md" = "How lspdev is built and how to contribute to it." },
+  { "contributing/architecture.md" = "How the lspdev source tree is laid out, which packages depend on which, and the design rules that keep it modular." },
+  { "contributing/rules.md" = "How the conformance engine runs rules over a session, and how to add a rule with its citation, lab fault, and tests." },
+  { "contributing/codegen.md" = "How the Go LSP 3.17 and 3.18 types are generated from the official metaModel, and how to regenerate them." },
+]
+
+[project.theme]
+custom_dir = "overrides"
+favicon = "assets/favicon.png"
+logo = "assets/phillarmonic-symbol.png"
+variant = "modern"
+language = "en"
+features = [
+  "content.code.copy",
+  "content.code.select",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[project.theme.font]
+text = "Inter"
+code = "JetBrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+
+[project.theme.palette.toggle]
+icon = "lucide/sun-moon"
+name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+
+[project.theme.palette.toggle]
+icon = "lucide/sun"
+name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+
+[project.theme.palette.toggle]
+icon = "lucide/moon"
+name = "Switch to system preference"
+
+[project.markdown_extensions.admonition]
+
+[project.markdown_extensions.attr_list]
+
+[project.markdown_extensions.def_list]
+
+[project.markdown_extensions.footnotes]
+
+[project.markdown_extensions.md_in_html]
+
+[project.markdown_extensions.pymdownx.details]
+
+[project.markdown_extensions.pymdownx.highlight]
+anchor_linenums = true
+line_spans = "__span"
+pygments_lang_class = true
+
+[project.markdown_extensions.pymdownx.inlinehilite]
+
+[project.markdown_extensions.pymdownx.magiclink]
+
+[project.markdown_extensions.pymdownx.superfences]
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-bash"
+format = "pymdownx.superfences.fence_code_format"
+name = "bash"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-sh"
+format = "pymdownx.superfences.fence_code_format"
+name = "sh"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-shell"
+format = "pymdownx.superfences.fence_code_format"
+name = "shell"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-go"
+format = "pymdownx.superfences.fence_code_format"
+name = "go"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-yaml"
+format = "pymdownx.superfences.fence_code_format"
+name = "yaml"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-yml"
+format = "pymdownx.superfences.fence_code_format"
+name = "yml"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-json"
+format = "pymdownx.superfences.fence_code_format"
+name = "json"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-toml"
+format = "pymdownx.superfences.fence_code_format"
+name = "toml"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-markdown"
+format = "pymdownx.superfences.fence_code_format"
+name = "markdown"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "language-text"
+format = "pymdownx.superfences.fence_code_format"
+name = "text"
+
+[[project.markdown_extensions.pymdownx.superfences.custom_fences]]
+class = "mermaid"
+format = "pymdownx.superfences.fence_code_format"
+name = "mermaid"
+
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+
+[project.markdown_extensions.pymdownx.tasklist]
+custom_checkbox = true
+
+[project.markdown_extensions.pymdownx.tilde]
+
+[project.markdown_extensions.toc]
+permalink = true

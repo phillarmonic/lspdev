@@ -1,0 +1,7 @@
+função <<[fn_name>>saudação<<fn_name]>>(literal $nome): literal {
+    retorne "Olá, " . $nome;
+}
+
+decimalzão <<[preco_decl>>$preço<<preco_decl]>> = 2.5;
+literal $mensagem = <<[call_name>><<|call>>saudação<<call_name]>>("João");
+escreva($mensagem, <<[preco_use>><<|preco_ref>>$preço<<preco_use]>>);

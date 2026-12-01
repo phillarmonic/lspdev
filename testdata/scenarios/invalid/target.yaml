@@ -1,0 +1,14 @@
+schema_version: 1
+name: target
+target:
+  profile: lab
+  tcp: localhost
+  cwd: /tmp
+  env: {A: b}
+workspace:
+  files:
+    a.lab: "let a = 1\n"
+cases:
+  - name: c
+    steps:
+      - save: {doc: a.lab}

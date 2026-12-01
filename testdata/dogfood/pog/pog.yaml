@@ -1,0 +1,100 @@
+# Dogfood suite: lspdev drives POG's own language server (pog --lsp).
+# POG is a Portuguese language whose identifiers carry accents, so every
+# range below is counted in UTF-16 code units, not bytes. `{` and `$` are
+# POG syntax, so the markers use << and >>.
+schema_version: 1
+name: pog
+target: {command: [pog, "--lsp"]}
+spec: [3.17]
+client_profiles: [minimal, vscode]
+markers: {open: "<<", close: ">>"}
+workspace:
+  dir: workspace
+
+cases:
+  - name: hover on an accented function
+    steps:
+      - hover: {doc: saudação.pog, at: call}
+        assert:
+          - text: {contains: "saudação(literal $nome) : literal"}
+          - range: call_name
+
+  - name: definition across accented names
+    steps:
+      - definition: {doc: saudação.pog, at: call}
+        assert:
+          - locations: [{doc: saudação.pog, range: fn_name}]
+      - definition: {doc: saudação.pog, at: preco_ref}
+        assert:
+          - locations: [{doc: saudação.pog, range: preco_decl}]
+
+  - name: references of an accented variable
+    steps:
+      - references: {doc: saudação.pog, at: preco_ref, include_declaration: true}
+        assert:
+          - locations:
+              - {doc: saudação.pog, range: preco_decl}
+              - {doc: saudação.pog, range: preco_use}
+
+  - name: rename an accented variable
+    steps:
+      - prepare_rename: {doc: saudação.pog, at: preco_ref}
+        assert:
+          - range: preco_use
+          - equals: "$preço"
+            path: $.placeholder
+      - rename: {doc: saudação.pog, at: preco_ref, new_name: "$custo", apply: true}
+        assert:
+          - after: golden/rename-preco
+
+  - name: document symbols
+    steps:
+      - document_symbol: {doc: saudação.pog}
+        assert:
+          - symbols:
+              - name: saudação
+                kind: function
+                detail: "saudação(literal $nome) : literal"
+                children:
+                  - {name: $nome, kind: variable}
+              - {name: $preço, kind: variable}
+              - {name: $mensagem, kind: variable}
+
+  - name: completion offers user symbols
+    steps:
+      - completion: {doc: saudação.pog, at: call}
+        assert:
+          - labels: {include: ["saudação()", "$preço", "$mensagem"]}
+
+  - name: a valid file has no diagnostics
+    steps:
+      - diagnostics: {doc: saudação.pog, mode: push}
+        assert:
+          - diagnostics: {exact: true, items: []}
+
+  - name: an undefined accented variable
+    steps:
+      - diagnostics: {doc: indefinida.pog, mode: push}
+        assert:
+          - diagnostics:
+              items:
+                - {range: undef, severity: error, message: "Variável não definida neste escopo."}
+
+  - name: quick fix adds a missing semicolon
+    steps:
+      - diagnostics: {doc: semponto.pog, mode: push}
+      - code_action:
+          doc: semponto.pog
+          range: {start: {line: 0, character: 0}, end: {line: 1, character: 0}}
+          select: {kind: quickfix, preferred: true}
+          apply: true
+        assert:
+          - equals: "Adicionar ';'"
+            path: $.title
+          - after: golden/semicolon
+
+  - name: formatting
+    steps:
+      - formatting: {doc: bagunça.pog}
+        assert:
+          - golden: golden/formatting.json

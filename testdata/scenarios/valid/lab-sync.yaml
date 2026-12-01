@@ -1,0 +1,107 @@
+# The document lifecycle and raw requests against the lab language
+# server, across the matrix the runner's tests use. Run it with:
+#
+#   lspdev test testdata/scenarios/valid/lab-sync.yaml
+schema_version: 1
+name: lab sync
+description: Open, change, save, and close lab documents, read their diagnostics, and send raw requests.
+target:
+  command: [go, run, ../../servers/lablsp]
+spec: [3.17, "3.18"]
+client_profiles: [minimal, vscode]
+defaults:
+  timeout: 20s
+  settle: 50ms
+variables:
+  greeting: hello
+workspace:
+  files:
+    main.lab: |
+      let {[x_def}x{x_def]} = 1
+      let y = x + {[undef}z{undef]}
+    clean.lab: |
+      let a = 1 # {|a_end}é
+cases:
+  - name: diagnostics follow the text
+    steps:
+      - diagnostics: {doc: main.lab}
+        assert:
+          - diagnostics:
+              exact: true
+              items:
+                - {range: undef, severity: error, code: undefined, message: z}
+          - count: 1
+          - no_violations: true
+      - change:
+          doc: main.lab
+          edits:
+            - {range: undef, text: "x"}
+      - diagnostics: {doc: main.lab}
+        assert:
+          - diagnostics: {exact: true}
+      - change:
+          doc: main.lab
+          text: |
+            let x = 1
+            {[w}w{w]}
+      - diagnostics: {doc: main.lab, mode: push}
+        assert:
+          - diagnostics:
+              exact: true
+              items:
+                - {range: w, message: w}
+
+  - name: save and close
+    steps:
+      - open: {doc: clean.lab, language_id: lab}
+      - save: {doc: clean.lab}
+      - diagnostics: {doc: clean.lab}
+        assert:
+          - diagnostics: {exact: true}
+      - close: {doc: clean.lab}
+
+  - name: raw requests and captures
+    steps:
+      - open: {doc: main.lab}
+      - request:
+          method: textDocument/hover
+          params:
+            textDocument: {uri: "${root_uri}/main.lab"}
+            position: {line: 1, character: 8}
+        capture:
+          - {name: hover_text, path: $.contents.value}
+        assert:
+          - exists: true
+            path: $.contents
+          - text: {contains: "let x = 1"}
+      - request:
+          method: textDocument/definition
+          params:
+            textDocument: {uri: "${root_uri}/main.lab"}
+            position: {line: 1, character: 8}
+        assert:
+          - locations:
+              - {doc: main.lab, range: x_def}
+      - request:
+          method: textDocument/hover
+          params:
+            textDocument: {uri: "${root_uri}/main.lab"}
+            position: {line: 0, character: 4}
+        assert:
+          - equals: "${hover_text}"
+            path: $.contents.value
+      - notify:
+          method: $/setTrace
+          params: {value: off}
+
+  - name: errors are expected
+    steps:
+      - request:
+          method: lab/unknown
+          params: {greeting: "${greeting}"}
+        expect_error: {code: -32601, message: "method not found"}
+
+  - name: a skipped case
+    skip: shows how a case is skipped
+    steps:
+      - open: {doc: main.lab}

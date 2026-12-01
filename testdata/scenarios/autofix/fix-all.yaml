@@ -1,0 +1,25 @@
+# A source.fixAll action that works through a command: the server asks
+# the client to apply the edit with workspace/applyEdit. Only clients
+# that support applyEdit get the action, so this runs as vscode.
+schema_version: 1
+name: fix all
+target: {command: [go, run, ../../servers/lablsp]}
+spec: [3.17, "3.18"]
+client_profiles: [vscode]
+workspace:
+  files:
+    main.lab: |
+      let y = {[all}z + w{all]}
+cases:
+  - name: define every undefined name
+    steps:
+      - code_action:
+          doc: main.lab
+          range: all
+          only: [source.fixAll]
+          select: {kind: source.fixAll}
+          apply: true
+        assert:
+          - exists: true
+            path: $.command
+          - after: golden/fix-all

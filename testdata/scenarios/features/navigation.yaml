@@ -1,0 +1,29 @@
+# Definition and references.
+schema_version: 1
+name: navigation
+target: {command: [go, run, ../../servers/lablsp]}
+spec: [3.17, "3.18"]
+client_profiles: [minimal, vscode]
+workspace:
+  files:
+    main.lab: |
+      let {[x_def}x{x_def]} = 1 # é𝄞
+      let y = {[x_use}x{x_use]} + {[x_use2}x{x_use2]}
+cases:
+  - name: definition of a use
+    steps:
+      - definition: {doc: main.lab, at: x_use}
+        assert:
+          - locations: [{doc: main.lab, range: x_def}]
+  - name: references with and without the declaration
+    steps:
+      - references: {doc: main.lab, at: x_use}
+        assert:
+          - locations:
+              - {doc: main.lab, range: x_def}
+              - {doc: main.lab, range: x_use}
+              - {doc: main.lab, range: x_use2}
+          - count: 3
+      - references: {doc: main.lab, at: x_use, include_declaration: false}
+        assert:
+          - count: 2

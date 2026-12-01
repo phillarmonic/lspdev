@@ -1,0 +1,17 @@
+schema_version: 1
+name: unknown fields
+target:
+  command: [lablsp]
+  argv: [lablsp]
+workspace:
+  files:
+    a.lab: "let a = 1\n"
+timeout: 10s
+cases:
+  - name: typo
+    steps:
+      - hovr: {doc: a.lab, at: {line: 0, character: 0}}
+      - hover: {doc: a.lab, at: {line: 0, character: 0}, position: 3}
+        assert:
+          - equals: 1
+            pth: $.x

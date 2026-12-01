@@ -1,0 +1,5 @@
+{
+  "method": "$/progress",
+  "part": "params",
+  "value": {"token": 17, "value": {"kind": "report", "message": "indexing", "percentage": 40}}
+}

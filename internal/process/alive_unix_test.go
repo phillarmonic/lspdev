@@ -1,0 +1,9 @@
+//go:build unix
+
+package process
+
+import "syscall"
+
+func alive(pid int) bool {
+	return syscall.Kill(pid, 0) == nil
+}

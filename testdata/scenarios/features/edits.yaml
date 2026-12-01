@@ -1,0 +1,33 @@
+# Rename and formatting return edits; nothing is applied.
+schema_version: 1
+name: edits
+target: {command: [go, run, ../../servers/lablsp]}
+spec: [3.17, "3.18"]
+client_profiles: [minimal, vscode]
+workspace:
+  files:
+    main.lab: |
+      let {|x}x = 1
+      let y = x + x
+    messy.lab: "let   a=1   \nlet b = a  \n"
+cases:
+  - name: rename touches every occurrence
+    steps:
+      - rename: {doc: main.lab, at: x, new_name: count}
+        assert:
+          - schema:
+              anyOf:
+                - required: [changes]
+                - required: [documentChanges]
+          - no_violations: true
+  - name: an invalid name is refused
+    steps:
+      - rename: {doc: main.lab, at: x, new_name: "1x"}
+        expect_error: {message: "not a valid lab identifier"}
+  - name: formatting normalizes let lines
+    steps:
+      - formatting: {doc: messy.lab, options: {tab_size: 2}}
+        assert:
+          - count: 2
+          - contains: {newText: "let a = 1"}
+          - contains: {newText: "let b = a"}

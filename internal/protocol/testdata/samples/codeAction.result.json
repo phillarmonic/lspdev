@@ -1,0 +1,41 @@
+{
+  "method": "textDocument/codeAction",
+  "part": "result",
+  "value": [
+    {"title": "Run tests", "command": "lab.runTests", "arguments": ["./...", 3]},
+    {
+      "title": "Remove unused import",
+      "kind": "quickfix",
+      "isPreferred": true,
+      "diagnostics": [
+        {
+          "range": {"start": {"line": 2, "character": 1}, "end": {"line": 2, "character": 6}},
+          "severity": 2,
+          "code": "unused-import",
+          "message": "\"fmt\" imported and not used"
+        }
+      ],
+      "edit": {
+        "changes": {
+          "file:///work/project/main.go": [
+            {"range": {"start": {"line": 2, "character": 0}, "end": {"line": 3, "character": 0}}, "newText": ""}
+          ]
+        },
+        "documentChanges": [
+          {
+            "textDocument": {"uri": "file:///work/project/main.go", "version": 7},
+            "edits": [
+              {"range": {"start": {"line": 2, "character": 0}, "end": {"line": 3, "character": 0}}, "newText": ""},
+              {"range": {"start": {"line": 9, "character": 0}, "end": {"line": 9, "character": 0}}, "newText": "// end\n", "annotationId": "a1"}
+            ]
+          },
+          {"kind": "create", "uri": "file:///work/project/new.go", "options": {"overwrite": false}},
+          {"kind": "rename", "oldUri": "file:///work/project/a.go", "newUri": "file:///work/project/b.go"},
+          {"kind": "delete", "uri": "file:///work/project/old.go"}
+        ],
+        "changeAnnotations": {"a1": {"label": "Add trailer", "needsConfirmation": false}}
+      },
+      "data": {"fix": 1}
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+schema_version: 1
+name: minimal
+target:
+  tcp: 127.0.0.1:9257
+workspace:
+  files:
+    a.lab: "let {|a}a = 1\n"
+cases:
+  - name: hover
+    steps:
+      - hover: {doc: a.lab, at: a}

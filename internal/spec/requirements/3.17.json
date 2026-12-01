@@ -1,0 +1,2053 @@
+{
+  "version": "3.17",
+  "source": {
+    "repository": "https://github.com/microsoft/language-server-protocol",
+    "commit": "6714b477746a6d4b29fb5510152a3b82206a2e16",
+    "license": "CC-BY-4.0"
+  },
+  "requirements": [
+    {
+      "id": "3.17/contentPart/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "contentPart",
+      "section": "Content Part",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "If a server or client receives a header with a different encoding than `utf-8` it should respond with an error."
+    },
+    {
+      "id": "3.17/requestMessage/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "requestMessage",
+      "section": "Request Message",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "Every processed request must send a response back to the sender of the request."
+    },
+    {
+      "id": "3.17/responseMessage/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "responseMessage",
+      "section": "Response Message",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "The result property of the ResponseMessage should be set to `null` in this case to signal a successful request."
+    },
+    {
+      "id": "3.17/responseMessage/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "responseMessage",
+      "section": "Response Message",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "This member is REQUIRED on success."
+    },
+    {
+      "id": "3.17/responseMessage/MUST_NOT-001",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "responseMessage",
+      "section": "Response Message",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "This member MUST NOT exist if there was an error invoking the method."
+    },
+    {
+      "id": "3.17/responseMessage/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "responseMessage",
+      "section": "Response Message",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "No LSP error codes should be defined between the start and end range."
+    },
+    {
+      "id": "3.17/responseMessage/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "responseMessage",
+      "section": "Response Message",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "The error message should contain human readable information about why the request failed."
+    },
+    {
+      "id": "3.17/responseMessage/SHOULD-004",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "responseMessage",
+      "section": "Response Message",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "This error code should only be used for requests that explicitly support being server cancellable."
+    },
+    {
+      "id": "3.17/responseMessage/SHOULD_NOT-001",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "responseMessage",
+      "section": "Response Message",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "A server should NOT send this error code if it detects a content change in its unprocessed messages."
+    },
+    {
+      "id": "3.17/responseMessage/SHOULD-005",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "responseMessage",
+      "section": "Response Message",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "If a client decides that a result is not of any use anymore the client should cancel the request."
+    },
+    {
+      "id": "3.17/notificationMessage/MUST_NOT-001",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "notificationMessage",
+      "section": "Notification Message",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "A processed notification message must not send a response back."
+    },
+    {
+      "id": "3.17/dollarRequests/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "dollarRequests",
+      "section": "$ Notifications and Requests",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "If a server or client receives a request starting with '\\$/' it must error the request with error code `MethodNotFound` (e.g."
+    },
+    {
+      "id": "3.17/languageServerProtocol/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "languageServerProtocol",
+      "section": "Language Server Protocol",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "This means for example that a `null` value has to be explicitly listed and that a mandatory property must be listed even if a falsy value might exist."
+    },
+    {
+      "id": "3.17/languageServerProtocol/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "languageServerProtocol",
+      "section": "Language Server Protocol",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "In general, the language server protocol supports JSON-RPC messages, however the base protocol defined here uses a convention such that the parameters passed to request/notification messages should be of `object` type (if passed at all)."
+    },
+    {
+      "id": "3.17/messageOrdering/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "messageOrdering",
+      "section": "Request, Notification and Response Ordering",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "Responses to requests should be sent in roughly the same order as the requests appear on the server or client side."
+    },
+    {
+      "id": "3.17/messageOrdering/MAY-001",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "messageOrdering",
+      "section": "Request, Notification and Response Ordering",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "However, the server may decide to use a parallel execution strategy and may wish to return responses in a different order than the requests were received."
+    },
+    {
+      "id": "3.17/messageOrdering/MAY-002",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "messageOrdering",
+      "section": "Request, Notification and Response Ordering",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "The server may do so as long as this reordering doesn't affect the correctness of the responses."
+    },
+    {
+      "id": "3.17/messageOrdering/SHOULD_NOT-001",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "messageOrdering",
+      "section": "Request, Notification and Response Ordering",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "On the other hand, the server most likely should not reorder `textDocument/definition` and `textDocument/rename` requests, since executing the latter may affect the result of the former."
+    },
+    {
+      "id": "3.17/messageDocumentation/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "messageDocumentation",
+      "section": "Message Documentation",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "Clients should ignore server capabilities they don't understand (e.g. the initialize request shouldn't fail in this case)."
+    },
+    {
+      "id": "3.17/uri/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "uri",
+      "section": "URI",
+      "file": "_includes/types/uri.md",
+      "text": "Care should be taken to handle encoding in URIs."
+    },
+    {
+      "id": "3.17/uri/MAY-001",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "uri",
+      "section": "URI",
+      "file": "_includes/types/uri.md",
+      "text": "For example, some clients (such as VS Code) may encode colons in drive letters while others do not."
+    },
+    {
+      "id": "3.17/uri/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "uri",
+      "section": "URI",
+      "file": "_includes/types/uri.md",
+      "text": "The URIs below are both valid, but clients and servers should be consistent with the form they use themselves to ensure the other party doesn't interpret them as distinct URIs."
+    },
+    {
+      "id": "3.17/uri/SHOULD_NOT-001",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "uri",
+      "section": "URI",
+      "file": "_includes/types/uri.md",
+      "text": "Clients and servers should not assume that each other are encoding the same way (for example a client encoding colons in drive letters cannot assume server responses will have encoded colons)."
+    },
+    {
+      "id": "3.17/uri/SHOULD_NOT-002",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "uri",
+      "section": "URI",
+      "file": "_includes/types/uri.md",
+      "text": "The same applies to casing of drive letters - one party should not assume the other party will return paths with drive letters cased the same as itself."
+    },
+    {
+      "id": "3.17/regExp/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "regExp",
+      "section": "Regular Expressions",
+      "file": "_specifications/lsp/3.17/types/regexp.md",
+      "text": "the specification will define a set of regular expression features that should be supported by a client."
+    },
+    {
+      "id": "3.17/regExp/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "regExp",
+      "section": "Regular Expressions",
+      "file": "_specifications/lsp/3.17/types/regexp.md",
+      "text": "Please note that the table should be driven by the community which integrates LSP into existing clients."
+    },
+    {
+      "id": "3.17/enumerations/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "enumerations",
+      "section": "Enumerations",
+      "file": "_includes/types/enumerations.md",
+      "text": "It should simply ignore it as a value it can use and try to do its best to preserve the value on round trips."
+    },
+    {
+      "id": "3.17/enumerations/SHOULD_NOT-001",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "enumerations",
+      "section": "Enumerations",
+      "file": "_includes/types/enumerations.md",
+      "text": "Lets look at the `CompletionItemKind` enumeration as an example again: if in a future version of the specification an additional completion item kind with the value `n` gets added and announced by a client an (older) server not knowing about the value should not fail but simply ignore the value as a usable item kind."
+    },
+    {
+      "id": "3.17/position/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "position",
+      "section": "Position",
+      "file": "_specifications/lsp/3.17/types/position.md",
+      "text": "When describing positions the protocol needs to specify how offsets (specifically character offsets) should be interpreted."
+    },
+    {
+      "id": "3.17/position/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "position",
+      "section": "Position",
+      "file": "_specifications/lsp/3.17/types/position.md",
+      "text": "This is the default and must always be supported by servers"
+    },
+    {
+      "id": "3.17/position/MAY-001",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "position",
+      "section": "Position",
+      "file": "_specifications/lsp/3.17/types/position.md",
+      "text": "Implementation note: these are the same as Unicode code points, so this `PositionEncodingKind` may also be used for an encoding-agnostic representation of character offsets."
+    },
+    {
+      "id": "3.17/documentFilter/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "documentFilter",
+      "section": "DocumentFilter",
+      "file": "_specifications/lsp/3.17/types/documentFilter.md",
+      "text": "Please note that for a document filter to be valid at least one of the properties for `language`, `scheme`, or `pattern` must be set."
+    },
+    {
+      "id": "3.17/textEditArray/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textEditArray",
+      "section": "TextEdit[]",
+      "file": "_specifications/lsp/3.17/types/textEditArray.md",
+      "text": "Text edits ranges must never overlap, that means no part of the original document must be manipulated by more than one edit."
+    },
+    {
+      "id": "3.17/textDocumentEdit/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocumentEdit",
+      "section": "TextDocumentEdit",
+      "file": "_specifications/lsp/3.17/types/textDocumentEdit.md",
+      "text": "However the edits must be non overlapping."
+    },
+    {
+      "id": "3.17/locationLink/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "locationLink",
+      "section": "LocationLink",
+      "file": "_specifications/lsp/3.17/types/locationLink.md",
+      "text": "The range that should be selected and revealed when this link is being followed, e.g the name of a function."
+    },
+    {
+      "id": "3.17/locationLink/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "locationLink",
+      "section": "LocationLink",
+      "file": "_specifications/lsp/3.17/types/locationLink.md",
+      "text": "Must be contained by the `targetRange`."
+    },
+    {
+      "id": "3.17/diagnostic/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "diagnostic",
+      "section": "Diagnostic",
+      "file": "_specifications/lsp/3.17/types/diagnostic.md",
+      "text": "This should be used to point to code locations that cause or are related to a diagnostics, e.g when duplicating a symbol in a scope."
+    },
+    {
+      "id": "3.17/command/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "command",
+      "section": "Command",
+      "file": "_specifications/lsp/3.17/types/command.md",
+      "text": "Arguments that the command handler should be invoked with."
+    },
+    {
+      "id": "3.17/markupContent/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "markupContent",
+      "section": "MarkupContent",
+      "file": "_specifications/lsp/3.17/types/markupContent.md",
+      "text": "If the format is `markdown` the content should follow the GitHub Flavored Markdown Specification."
+    },
+    {
+      "id": "3.17/markupContent/MUST_NOT-001",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "markupContent",
+      "section": "MarkupContent",
+      "file": "_specifications/lsp/3.17/types/markupContent.md",
+      "text": "Please note that `MarkupKinds` must not start with a `$`."
+    },
+    {
+      "id": "3.17/markupContent/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "markupContent",
+      "section": "MarkupContent",
+      "file": "_specifications/lsp/3.17/types/markupContent.md",
+      "text": "In addition clients should signal the markdown parser they are using via the client capability `general.markdown` introduced in version 3.16.0 defined as follows:"
+    },
+    {
+      "id": "3.17/workspaceEdit/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspaceEdit",
+      "section": "WorkspaceEdit",
+      "file": "_specifications/lsp/3.17/types/workspaceEdit.md",
+      "text": "The edit should either provide `changes` or `documentChanges`."
+    },
+    {
+      "id": "3.17/workspaceEditClientCapabilities/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspaceEditClientCapabilities",
+      "section": "WorkspaceEditClientCapabilities",
+      "file": "_specifications/lsp/3.17/types/workspaceEdit.md",
+      "text": "Clients should at least support 'create', 'rename' and 'delete' files and folders."
+    },
+    {
+      "id": "3.17/workDoneProgressBegin/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "workDoneProgressBegin",
+      "section": "Work Done Progress Begin",
+      "file": "_specifications/lsp/3.17/types/workDoneProgress.md",
+      "text": "To start progress reporting a `$/progress` notification with the following payload must be sent:"
+    },
+    {
+      "id": "3.17/workDoneProgressBegin/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workDoneProgressBegin",
+      "section": "Work Done Progress Begin",
+      "file": "_specifications/lsp/3.17/types/workDoneProgress.md",
+      "text": "Controls if a cancel button should show to allow the user to cancel the long running operation."
+    },
+    {
+      "id": "3.17/workDoneProgressBegin/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workDoneProgressBegin",
+      "section": "Work Done Progress Begin",
+      "file": "_specifications/lsp/3.17/types/workDoneProgress.md",
+      "text": "The value should be steadily rising."
+    },
+    {
+      "id": "3.17/workDoneProgressReport/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workDoneProgressReport",
+      "section": "Work Done Progress Report",
+      "file": "_specifications/lsp/3.17/types/workDoneProgress.md",
+      "text": "The value should be steadily rising."
+    },
+    {
+      "id": "3.17/serverInitiatedProgress/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "serverInitiatedProgress",
+      "section": "Server Initiated Progress",
+      "file": "_specifications/lsp/3.17/types/workDoneProgress.md",
+      "text": "The token provided in the create request should only be used once (e.g. only one begin, many report and one end notification should be sent to it)."
+    },
+    {
+      "id": "3.17/partialResults/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "partialResults",
+      "section": "Partial Result Progress",
+      "file": "_specifications/lsp/3.17/types/partialResults.md",
+      "text": "If a server reports partial result via a corresponding `$/progress`, the whole result must be reported using n `$/progress` notifications."
+    },
+    {
+      "id": "3.17/partialResults/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "partialResults",
+      "section": "Partial Result Progress",
+      "file": "_specifications/lsp/3.17/types/partialResults.md",
+      "text": "This avoids confusion about how the final result should be interpreted, e.g. as another partial result or as a replacing result."
+    },
+    {
+      "id": "3.17/partialResults/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "partialResults",
+      "section": "Partial Result Progress",
+      "file": "_specifications/lsp/3.17/types/partialResults.md",
+      "text": "If the response errors the provided partial results should be treated as follows:"
+    },
+    {
+      "id": "3.17/partialResults/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "partialResults",
+      "section": "Partial Result Progress",
+      "file": "_specifications/lsp/3.17/types/partialResults.md",
+      "text": "the `code` equals to `RequestCancelled`: the client is free to use the provided results but should make clear that the request got canceled and may be incomplete."
+    },
+    {
+      "id": "3.17/initialize/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "initialize",
+      "section": "Initialize Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/general/initialize.md",
+      "text": "If the server receives a request or notification before the `initialize` request it should act as follows:"
+    },
+    {
+      "id": "3.17/initialize/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "initialize",
+      "section": "Initialize Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/general/initialize.md",
+      "text": "For a request the response should be an error with `code: -32002`."
+    },
+    {
+      "id": "3.17/initialize/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "initialize",
+      "section": "Initialize Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/general/initialize.md",
+      "text": "Notifications should be dropped, except for the exit notification."
+    },
+    {
+      "id": "3.17/initialize/MUST_NOT-001",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "initialize",
+      "section": "Initialize Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/general/initialize.md",
+      "text": "Until the server has responded to the `initialize` request with an `InitializeResult`, the client must not send any additional requests or notifications to the server."
+    },
+    {
+      "id": "3.17/initialize/MAY-001",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "initialize",
+      "section": "Initialize Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/general/initialize.md",
+      "text": "The `initialize` request may only be sent once."
+    },
+    {
+      "id": "3.17/initialize/SHOULD-004",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "initialize",
+      "section": "Initialize Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/general/initialize.md",
+      "text": "If the parent process is not alive then the server should exit (see exit notification) its process."
+    },
+    {
+      "id": "3.17/initialize/MUST_NOT-002",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "initialize",
+      "section": "Initialize Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/general/initialize.md",
+      "text": "This must not necessarily be the locale of the operating system."
+    },
+    {
+      "id": "3.17/initialize/SHOULD-005",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "initialize",
+      "section": "Initialize Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/general/initialize.md",
+      "text": "Servers receiving a `ClientCapabilities` object literal with unknown properties should ignore these properties."
+    },
+    {
+      "id": "3.17/initialize/SHOULD-006",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "initialize",
+      "section": "Initialize Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/general/initialize.md",
+      "text": "A missing property should be interpreted as an absence of the capability."
+    },
+    {
+      "id": "3.17/initialize/SHOULD-007",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "initialize",
+      "section": "Initialize Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/general/initialize.md",
+      "text": "If a missing property normally defines sub properties, all missing sub properties should be interpreted as an absence of the corresponding capability."
+    },
+    {
+      "id": "3.17/initialize/MAY-002",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "initialize",
+      "section": "Initialize Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/general/initialize.md",
+      "text": "RenameOptions may only be specified if the client states that it supports `prepareSupport` in its initial `initialize` request."
+    },
+    {
+      "id": "3.17/initialized/MAY-001",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "initialized",
+      "section": "Initialized Notification (:arrow_right:)",
+      "file": "_includes/messages/3.17/initialized.md",
+      "text": "The `initialized` notification may only be sent once."
+    },
+    {
+      "id": "3.17/client_registerCapability/MUST_NOT-001",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "client_registerCapability",
+      "section": "Register Capability (:arrow_right_hook:)",
+      "file": "_includes/messages/3.17/registerCapability.md",
+      "text": "Server must not register the same capability both statically through the initialize result and dynamically for the same document selector."
+    },
+    {
+      "id": "3.17/client_unregisterCapability/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "client_unregisterCapability",
+      "section": "Unregister Capability (:arrow_right_hook:)",
+      "file": "_includes/messages/3.17/unregisterCapability.md",
+      "text": "This should correctly be named `unregistrations`."
+    },
+    {
+      "id": "3.17/setTrace/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "setTrace",
+      "section": "SetTrace Notification (:arrow_right:)",
+      "file": "_includes/messages/3.17/setTrace.md",
+      "text": "A notification that should be used by the client to modify the trace setting of the server."
+    },
+    {
+      "id": "3.17/setTrace/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "setTrace",
+      "section": "SetTrace Notification (:arrow_right:)",
+      "file": "_includes/messages/3.17/setTrace.md",
+      "text": "The new value that should be assigned to the trace setting."
+    },
+    {
+      "id": "3.17/logTrace/SHOULD_NOT-001",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "logTrace",
+      "section": "LogTrace Notification (:arrow_left:)",
+      "file": "_includes/messages/3.17/logTrace.md",
+      "text": "If `trace` is `'off'`, the server should not send any `logTrace` notification."
+    },
+    {
+      "id": "3.17/logTrace/SHOULD_NOT-002",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "logTrace",
+      "section": "LogTrace Notification (:arrow_left:)",
+      "file": "_includes/messages/3.17/logTrace.md",
+      "text": "If `trace` is `'messages'`, the server should not add the `'verbose'` field in the `LogTraceParams`."
+    },
+    {
+      "id": "3.17/logTrace/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "logTrace",
+      "section": "LogTrace Notification (:arrow_left:)",
+      "file": "_includes/messages/3.17/logTrace.md",
+      "text": "`$/logTrace` should be used for systematic trace reporting."
+    },
+    {
+      "id": "3.17/logTrace/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "logTrace",
+      "section": "LogTrace Notification (:arrow_left:)",
+      "file": "_includes/messages/3.17/logTrace.md",
+      "text": "For single debugging messages, the server should send `window/logMessage` notifications."
+    },
+    {
+      "id": "3.17/shutdown/MUST_NOT-001",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "shutdown",
+      "section": "Shutdown Request (:leftwards_arrow_with_hook:)",
+      "file": "_includes/messages/3.17/shutdown.md",
+      "text": "Clients must not send any notifications other than `exit` or requests to a server to which they have sent a shutdown request."
+    },
+    {
+      "id": "3.17/shutdown/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "shutdown",
+      "section": "Shutdown Request (:leftwards_arrow_with_hook:)",
+      "file": "_includes/messages/3.17/shutdown.md",
+      "text": "Clients should also wait with sending the `exit` notification until they have received a response from the `shutdown` request."
+    },
+    {
+      "id": "3.17/shutdown/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "shutdown",
+      "section": "Shutdown Request (:leftwards_arrow_with_hook:)",
+      "file": "_includes/messages/3.17/shutdown.md",
+      "text": "If a server receives requests after a shutdown request those requests should error with `InvalidRequest`."
+    },
+    {
+      "id": "3.17/exit/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "exit",
+      "section": "Exit Notification (:arrow_right:)",
+      "file": "_includes/messages/3.17/exit.md",
+      "text": "The server should exit with `success` code 0 if the shutdown request has been received before; otherwise with `error` code 1."
+    },
+    {
+      "id": "3.17/textDocument_synchronization/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_synchronization",
+      "section": "Text Document Synchronization",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "In addition a server must either implement all three of them or none."
+    },
+    {
+      "id": "3.17/textDocument_synchronization/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_synchronization",
+      "section": "Text Document Synchronization",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "Defines how the host (editor) should sync document changes to the language server."
+    },
+    {
+      "id": "3.17/textDocument_synchronization/SHOULD_NOT-001",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "textDocument_synchronization",
+      "section": "Text Document Synchronization",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "Documents should not be synced at all."
+    },
+    {
+      "id": "3.17/textDocument_synchronization/SHOULD_NOT-002",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "textDocument_synchronization",
+      "section": "Text Document Synchronization",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "If omitted open close notifications should not be sent."
+    },
+    {
+      "id": "3.17/textDocument_didOpen/MUST_NOT-001",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "textDocument_didOpen",
+      "section": "DidOpenTextDocument Notification (:arrow_right:)",
+      "file": "_specifications/lsp/3.17/textDocument/didOpen.md",
+      "text": "The document's content is now managed by the client and the server must not try to read the document's content using the document's Uri."
+    },
+    {
+      "id": "3.17/textDocument_didOpen/MUST_NOT-002",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "textDocument_didOpen",
+      "section": "DidOpenTextDocument Notification (:arrow_right:)",
+      "file": "_specifications/lsp/3.17/textDocument/didOpen.md",
+      "text": "An open notification must not be sent more than once without a corresponding close notification send before."
+    },
+    {
+      "id": "3.17/textDocument_didOpen/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_didOpen",
+      "section": "DidOpenTextDocument Notification (:arrow_right:)",
+      "file": "_specifications/lsp/3.17/textDocument/didOpen.md",
+      "text": "This means open and close notification must be balanced and the max open count for a particular textDocument is one."
+    },
+    {
+      "id": "3.17/textDocument_didChange/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_didChange",
+      "section": "DidChangeTextDocument Notification (:arrow_right:)",
+      "file": "_specifications/lsp/3.17/textDocument/didChange.md",
+      "text": "Before a client can change a text document it must claim ownership of its content using the `textDocument/didOpen` notification."
+    },
+    {
+      "id": "3.17/textDocument_didChange/MUST-002",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_didChange",
+      "section": "DidChangeTextDocument Notification (:arrow_right:)",
+      "file": "_specifications/lsp/3.17/textDocument/didChange.md",
+      "text": "Before requesting information from the server (e.g., `textDocument/completion` or `textDocument/signatureHelp`), the client must ensure that the document's state is synchronized with the server to guarantee reliable results."
+    },
+    {
+      "id": "3.17/textDocument_didChange/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_didChange",
+      "section": "DidChangeTextDocument Notification (:arrow_right:)",
+      "file": "_specifications/lsp/3.17/textDocument/didChange.md",
+      "text": "The following example shows how the client should synchronize the state when the user has continuous input, assuming user input triggered `textDocument/completion`:"
+    },
+    {
+      "id": "3.17/textDocument_willSave/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_willSave",
+      "section": "WillSaveTextDocument Notification (:arrow_right:)",
+      "file": "_specifications/lsp/3.17/textDocument/willSave.md",
+      "text": "If a server has registered for open / close events clients should ensure that the document is open before a `willSave` notification is sent since clients can't change the content of a file without ownership transferal."
+    },
+    {
+      "id": "3.17/textDocument_willSaveWaitUntil/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_willSaveWaitUntil",
+      "section": "WillSaveWaitUntilTextDocument Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/textDocument/willSaveWaitUntil.md",
+      "text": "If a server has registered for open / close events clients should ensure that the document is open before a `willSaveWaitUntil` notification is sent since clients can't change the content of a file without ownership transferal."
+    },
+    {
+      "id": "3.17/textDocument_didRename/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_didRename",
+      "section": "Renaming a document",
+      "file": "_specifications/lsp/3.17/textDocument/didRename.md",
+      "text": "Document renames should be signaled to a server sending a document close notification with the document's old name followed by an open notification using the document's new name."
+    },
+    {
+      "id": "3.17/textDocument_didRename/SHOULD_NOT-001",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "textDocument_didRename",
+      "section": "Renaming a document",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "If omitted open close notification should not be sent."
+    },
+    {
+      "id": "3.17/textDocument_didRename/SHOULD_NOT-002",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "textDocument_didRename",
+      "section": "Renaming a document",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "If omitted the notification should not be sent."
+    },
+    {
+      "id": "3.17/textDocument_didRename/SHOULD_NOT-003",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "textDocument_didRename",
+      "section": "Renaming a document",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "If omitted the request should not be sent."
+    },
+    {
+      "id": "3.17/textDocument_didRename/SHOULD_NOT-004",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "textDocument_didRename",
+      "section": "Renaming a document",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "If omitted the notification should not be sent."
+    },
+    {
+      "id": "3.17/notebookDocument_synchronization/SHOULD_NOT-001",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "notebookDocument_synchronization",
+      "section": "Notebook Document Synchronization",
+      "file": "_specifications/lsp/3.17/notebookDocument/notebook.md",
+      "text": "Cell text documents have an URI however servers should not rely on any format for this URI since it is up to the client on how it will create these URIs."
+    },
+    {
+      "id": "3.17/notebookDocument_synchronization/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "notebookDocument_synchronization",
+      "section": "Notebook Document Synchronization",
+      "file": "_specifications/lsp/3.17/notebookDocument/notebook.md",
+      "text": "The URIs must be unique across ALL notebook cells and can therefore be used to uniquely identify a notebook cell or the cell's text document."
+    },
+    {
+      "id": "3.17/notebookDocument_synchronization/MUST-002",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "notebookDocument_synchronization",
+      "section": "Notebook Document Synchronization",
+      "file": "_specifications/lsp/3.17/notebookDocument/notebook.md",
+      "text": "A cell's document URI must be unique across ALL notebook cells and can therefore be used to uniquely identify a notebook cell or the cell's text document."
+    },
+    {
+      "id": "3.17/notebookDocument_synchronization/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "notebookDocument_synchronization",
+      "section": "Notebook Document Synchronization",
+      "file": "_specifications/lsp/3.17/notebookDocument/notebook.md",
+      "text": "Next we describe how notebooks, notebook cells and the content of a notebook cell should be synchronized to a language server."
+    },
+    {
+      "id": "3.17/notebookDocument_synchronization/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "notebookDocument_synchronization",
+      "section": "Notebook Document Synchronization",
+      "file": "_specifications/lsp/3.17/notebookDocument/notebook.md",
+      "text": "Syncing the text content of a cell is relatively easy since clients should model them as text documents."
+    },
+    {
+      "id": "3.17/notebookDocument_synchronization/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "notebookDocument_synchronization",
+      "section": "Notebook Document Synchronization",
+      "file": "_specifications/lsp/3.17/notebookDocument/notebook.md",
+      "text": "However since the URI of a notebook cell's text document should be opaque, servers can not know its scheme nor its path."
+    },
+    {
+      "id": "3.17/notebookDocument_synchronization/SHOULD-004",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "notebookDocument_synchronization",
+      "section": "Notebook Document Synchronization",
+      "file": "_specifications/lsp/3.17/notebookDocument/notebook.md",
+      "text": "Requesting code assist in cell two at the marked cursor position should propose the function `add` which is only possible if the server knows about cell one and cell two and knows that they belong to the same notebook document."
+    },
+    {
+      "id": "3.17/notebookDocument_synchronization/SHOULD-005",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "notebookDocument_synchronization",
+      "section": "Notebook Document Synchronization",
+      "file": "_specifications/lsp/3.17/notebookDocument/notebook.md",
+      "text": "Whether save notification should be forwarded to the server."
+    },
+    {
+      "id": "3.17/languageFeatures/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "languageFeatures",
+      "section": "Language Features",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "The language features should be computed on the synchronized state of the document."
+    },
+    {
+      "id": "3.17/textDocument_prepareCallHierarchy/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_prepareCallHierarchy",
+      "section": "Prepare Call Hierarchy Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/callHierarchy.md",
+      "text": "The range that should be selected and revealed when this symbol is being picked, e.g. the name of a function."
+    },
+    {
+      "id": "3.17/textDocument_prepareCallHierarchy/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_prepareCallHierarchy",
+      "section": "Prepare Call Hierarchy Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/callHierarchy.md",
+      "text": "Must be contained by the `range`."
+    },
+    {
+      "id": "3.17/textDocument_prepareTypeHierarchy/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_prepareTypeHierarchy",
+      "section": "Prepare Type Hierarchy Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/typeHierarchy.md",
+      "text": "The range that should be selected and revealed when this symbol is being picked, e.g. the name of a function."
+    },
+    {
+      "id": "3.17/textDocument_prepareTypeHierarchy/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_prepareTypeHierarchy",
+      "section": "Prepare Type Hierarchy Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/typeHierarchy.md",
+      "text": "Must be contained by the `range`."
+    },
+    {
+      "id": "3.17/textDocument_codeLens/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_codeLens",
+      "section": "Code Lens Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeLens.md",
+      "text": "A code lens represents a command that should be shown along with source text, like the number of references, a way to run tests, etc."
+    },
+    {
+      "id": "3.17/textDocument_codeLens/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_codeLens",
+      "section": "Code Lens Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeLens.md",
+      "text": "For performance reasons the creation of a code lens and resolving should be done in two stages."
+    },
+    {
+      "id": "3.17/textDocument_codeLens/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_codeLens",
+      "section": "Code Lens Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeLens.md",
+      "text": "Should only span a single line."
+    },
+    {
+      "id": "3.17/codeLens_refresh/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "codeLens_refresh",
+      "section": "Code Lens Refresh Request (:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeLens.md",
+      "text": "As a result the client should ask the server to recompute the code lenses for these editors."
+    },
+    {
+      "id": "3.17/codeLens_refresh/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "codeLens_refresh",
+      "section": "Code Lens Refresh Request (:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeLens.md",
+      "text": "It should be used with absolute care and is useful for situation where a server for example detect a project wide change that requires such a calculation."
+    },
+    {
+      "id": "3.17/textDocument_foldingRange/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_foldingRange",
+      "section": "Folding Range Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/foldingRange.md",
+      "text": "To be valid, start and end line must be bigger than zero and smaller than the number of lines in the document."
+    },
+    {
+      "id": "3.17/textDocument_foldingRange/MUST-002",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_foldingRange",
+      "section": "Folding Range Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/foldingRange.md",
+      "text": "To be valid, the end must be zero or larger and smaller than the number of lines in the document."
+    },
+    {
+      "id": "3.17/textDocument_foldingRange/MUST-003",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_foldingRange",
+      "section": "Folding Range Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/foldingRange.md",
+      "text": "To be valid, the end must be zero or larger and smaller than the number of lines in the document."
+    },
+    {
+      "id": "3.17/textDocument_foldingRange/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_foldingRange",
+      "section": "Folding Range Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/foldingRange.md",
+      "text": "The text that the client should show when the specified range is collapsed."
+    },
+    {
+      "id": "3.17/textDocument_selectionRange/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_selectionRange",
+      "section": "Selection Range Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/selectionRange.md",
+      "text": "Therefore positions[i] must be contained in result[i].range."
+    },
+    {
+      "id": "3.17/textDocument_selectionRange/MUST-002",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_selectionRange",
+      "section": "Selection Range Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/selectionRange.md",
+      "text": "Therefore `parent.range` must contain `this.range`."
+    },
+    {
+      "id": "3.17/textDocument_documentSymbol/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_documentSymbol",
+      "section": "Document Symbols Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/documentSymbol.md",
+      "text": "Then neither the symbol's location range nor the symbol's container name should be used to infer a hierarchy."
+    },
+    {
+      "id": "3.17/textDocument_documentSymbol/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_documentSymbol",
+      "section": "Document Symbols Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/documentSymbol.md",
+      "text": "Servers should whenever possible return `DocumentSymbol` since it is the richer data structure."
+    },
+    {
+      "id": "3.17/textDocument_documentSymbol/MUST_NOT-001",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "textDocument_documentSymbol",
+      "section": "Document Symbols Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/documentSymbol.md",
+      "text": "Will be displayed in the user interface and therefore must not be an empty string or a string only consisting of white spaces."
+    },
+    {
+      "id": "3.17/textDocument_documentSymbol/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_documentSymbol",
+      "section": "Document Symbols Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/documentSymbol.md",
+      "text": "The range that should be selected and revealed when this symbol is being picked, e.g. the name of a function."
+    },
+    {
+      "id": "3.17/textDocument_documentSymbol/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_documentSymbol",
+      "section": "Document Symbols Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/documentSymbol.md",
+      "text": "Must be contained by the `range`."
+    },
+    {
+      "id": "3.17/textDocument_semanticTokens/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_semanticTokens",
+      "section": "Semantic Tokens (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/semanticTokens.md",
+      "text": "The `deltaStart` and the `length` values must be encoded using the encoding the client and server agrees on during the `initialize` request (see also TextDocuments)."
+    },
+    {
+      "id": "3.17/textDocument_semanticTokens/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_semanticTokens",
+      "section": "Semantic Tokens (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/semanticTokens.md",
+      "text": "If multiline tokens are not supported and a tokens length takes it past the end of the line, it should be treated as if the token ends at the end of the line and will not wrap onto the next line."
+    },
+    {
+      "id": "3.17/textDocument_semanticTokens/MUST-002",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_semanticTokens",
+      "section": "Semantic Tokens (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/semanticTokens.md",
+      "text": "First of all, a legend must be devised."
+    },
+    {
+      "id": "3.17/textDocument_semanticTokens/MUST-003",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_semanticTokens",
+      "section": "Semantic Tokens (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/semanticTokens.md",
+      "text": "This legend must be provided up-front on registration and capture all possible token types and modifiers."
+    },
+    {
+      "id": "3.17/textDocument_semanticTokens/MUST_NOT-001",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "textDocument_semanticTokens",
+      "section": "Semantic Tokens (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/semanticTokens.md",
+      "text": "A client applying the edits must not assume that they are sorted."
+    },
+    {
+      "id": "3.17/textDocument_semanticTokens/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_semanticTokens",
+      "section": "Semantic Tokens (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/semanticTokens.md",
+      "text": "In this use cases servers should also implement the `textDocument/semanticTokens/full` request as well to allow for flicker free scrolling and semantic coloring of a minimap."
+    },
+    {
+      "id": "3.17/textDocument_semanticTokens/MUST-004",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_semanticTokens",
+      "section": "Semantic Tokens (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/semanticTokens.md",
+      "text": "However if the server does the semantic tokens for the broader range must be complete and correct."
+    },
+    {
+      "id": "3.17/textDocument_semanticTokens/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_semanticTokens",
+      "section": "Semantic Tokens (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/semanticTokens.md",
+      "text": "If a token at the beginning or end only partially overlaps with the requested range the server should include those tokens in the response."
+    },
+    {
+      "id": "3.17/textDocument_semanticTokens/SHOULD-004",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_semanticTokens",
+      "section": "Semantic Tokens (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/semanticTokens.md",
+      "text": "As a result the client should ask the server to recompute the semantic tokens for these editors."
+    },
+    {
+      "id": "3.17/textDocument_semanticTokens/SHOULD-005",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_semanticTokens",
+      "section": "Semantic Tokens (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/semanticTokens.md",
+      "text": "It should be used with absolute care and is useful for situation where a server for example detect a project wide change that requires such a calculation."
+    },
+    {
+      "id": "3.17/textDocument_inlayHint/MAY-001",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "textDocument_inlayHint",
+      "section": "Inlay Hint Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/inlayHint.md",
+      "text": "The inlay hints request is sent from the client to the server to compute inlay hints for a given [text document, range] tuple that may be rendered in the editor in place with other text."
+    },
+    {
+      "id": "3.17/textDocument_inlayHint/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_inlayHint",
+      "section": "Inlay Hint Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/inlayHint.md",
+      "text": "The visible document range for which inlay hints should be computed."
+    },
+    {
+      "id": "3.17/textDocument_inlayHint/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_inlayHint",
+      "section": "Inlay Hint Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/inlayHint.md",
+      "text": "Can be omitted in which case the client should fall back to a reasonable default."
+    },
+    {
+      "id": "3.17/textDocument_inlayHint/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_inlayHint",
+      "section": "Inlay Hint Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/inlayHint.md",
+      "text": "Note: Padding should use the editor's background color, not the background color of the hint itself."
+    },
+    {
+      "id": "3.17/textDocument_inlayHint/SHOULD-004",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_inlayHint",
+      "section": "Inlay Hint Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/inlayHint.md",
+      "text": "Note: Padding should use the editor's background color, not the background color of the hint itself."
+    },
+    {
+      "id": "3.17/workspace_inlayHint_refresh/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_inlayHint_refresh",
+      "section": "Inlay Hint Refresh Request (:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/language/inlayHint.md",
+      "text": "As a result the client should ask the server to recompute the inlay hints for these editors."
+    },
+    {
+      "id": "3.17/workspace_inlayHint_refresh/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_inlayHint_refresh",
+      "section": "Inlay Hint Refresh Request (:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/language/inlayHint.md",
+      "text": "It should be used with absolute care and is useful for situation where a server for example detects a project wide change that requires such a calculation."
+    },
+    {
+      "id": "3.17/textDocument_inlineValue/MAY-001",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "textDocument_inlineValue",
+      "section": "Inline Value Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/inlineValue.md",
+      "text": "The inline value request is sent from the client to the server to compute inline values for a given text document that may be rendered in the editor at the end of lines."
+    },
+    {
+      "id": "3.17/textDocument_inlineValue/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_inlineValue",
+      "section": "Inline Value Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/inlineValue.md",
+      "text": "The document range for which inline values should be computed."
+    },
+    {
+      "id": "3.17/workspace_inlineValue_refresh/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_inlineValue_refresh",
+      "section": "Inline Value Refresh Request (:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/language/inlineValue.md",
+      "text": "As a result the client should ask the server to recompute the inline values for these editors."
+    },
+    {
+      "id": "3.17/workspace_inlineValue_refresh/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_inlineValue_refresh",
+      "section": "Inline Value Refresh Request (:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/language/inlineValue.md",
+      "text": "It should be used with absolute care and is useful for situation where a server for example detect a project wide change that requires such a calculation."
+    },
+    {
+      "id": "3.17/textDocument_moniker/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_moniker",
+      "section": "Monikers (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/moniker.md",
+      "text": "If no monikers can be calculated, an empty array or `null` should be returned."
+    },
+    {
+      "id": "3.17/textDocument_moniker/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_moniker",
+      "section": "Monikers (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/moniker.md",
+      "text": "Server implementations of this method should ensure that the moniker calculation matches to those used in the corresponding LSIF implementation to ensure symbols can be associated correctly across IDE sessions and LSIF indexes."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "The returned completion item should have the documentation property filled in."
+    },
+    {
+      "id": "3.17/textDocument_completion/MUST_NOT-001",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "All other properties (usually `sortText`, `filterText`, `insertText` and `textEdit`) must be provided in the `textDocument/completion` response and must not be changed during resolve."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "for speed clients should be able to filter an already received completion list if the user continues typing."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "Completion item provides an insertText / label without a text edit: in the model the client should filter against what the user has already typed using the word boundary rules of the language (e.g. resolving the word under the cursor position)."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-004",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "If you create a completion item with a text edit at the current cursor position no word guessing takes place and no automatic filtering (like with an `insertText`) should happen."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-005",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "Client supports insert replace edit to control different behavior if a completion item is inserted in the text or should replace text."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-006",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "The additional characters, beyond the defaults provided by the client (typically [a-zA-Z]), that should automatically trigger a completion request."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-007",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "Further typing should result in recomputing this list."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-008",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "Defines whether the insert text in a completion item should be interpreted as plain text or a snippet."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-009",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "Should be used for function signatures or type annotations."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-010",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "Should be used for fully qualified names or file path."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-011",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "If label details are provided the label itself should be an unqualified name of the completion item."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-012",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "A string that should be used when comparing this item with other items."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-013",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "A string that should be used when filtering a set of completion items."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-014",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "A string that should be inserted into a document when selecting this completion."
+    },
+    {
+      "id": "3.17/textDocument_completion/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "*Note:* The range of the edit must be a single line range and it must contain the position at which completion has been requested."
+    },
+    {
+      "id": "3.17/textDocument_completion/MUST-002",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "*Note 1:* The text edit's range as well as both ranges from an insert replace edit must be a [single line] and they must contain the position at which completion has been requested. *Note 2:* If an `InsertReplaceEdit` is returned the edit's insert range must be a prefix of the edit's replace range, that means it must be contained and starting at the same position."
+    },
+    {
+      "id": "3.17/textDocument_completion/MUST_NOT-002",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "Edits must not overlap (including the same insert position) with the main edit nor with themselves."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-015",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "Additional text edits should be used to change text unrelated to the current cursor position (for example adding an import statement at the top of the file if the completion item will insert an unqualified type)."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-016",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "An optional set of characters that when pressed while this completion is active will accept it first and then type that character. *Note* that all commit characters should have `length=1` and that superfluous characters will be ignored."
+    },
+    {
+      "id": "3.17/textDocument_completion/SHOULD-017",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_completion",
+      "section": "Completion Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/completion.md",
+      "text": "An optional command that is executed *after* inserting this completion. *Note* that additional modifications to the current document should be described with the additionalTextEdits-property."
+    },
+    {
+      "id": "3.17/textDocument_pullDiagnostics/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_pullDiagnostics",
+      "section": "Pull Diagnostics",
+      "file": "_specifications/lsp/3.17/language/pullDiagnostics.md",
+      "text": "The specification therefore introduces the concept of diagnostic pull requests to give a client more control over the documents for which diagnostics should be computed and at which point in time."
+    },
+    {
+      "id": "3.17/textDocument_diagnostic/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_diagnostic",
+      "section": "Document Diagnostics(:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/pullDiagnostics.md",
+      "text": "A server can return a `DiagnosticServerCancellationData` data to indicate whether the client should re-trigger the request."
+    },
+    {
+      "id": "3.17/workspace_diagnostic/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_diagnostic",
+      "section": "Workspace Diagnostics(:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/pullDiagnostics.md",
+      "text": "If a client receives a diagnostic report for a document in a workspace diagnostic request for which the client also issues individual document diagnostic pull requests the client needs to decide which diagnostics win and should be presented."
+    },
+    {
+      "id": "3.17/workspace_diagnostic/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_diagnostic",
+      "section": "Workspace Diagnostics(:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/pullDiagnostics.md",
+      "text": "diagnostics for a higher document version should win over those from a lower document version (e.g. note that document versions are steadily increasing)"
+    },
+    {
+      "id": "3.17/workspace_diagnostic/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_diagnostic",
+      "section": "Workspace Diagnostics(:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/pullDiagnostics.md",
+      "text": "diagnostics from a document pull should win over diagnostics from a workspace pull."
+    },
+    {
+      "id": "3.17/workspace_diagnostic/SHOULD-004",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_diagnostic",
+      "section": "Workspace Diagnostics(:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/pullDiagnostics.md",
+      "text": "A server can return a `DiagnosticServerCancellationData` data to indicate whether the client should re-trigger the request."
+    },
+    {
+      "id": "3.17/diagnostic_refresh/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "diagnostic_refresh",
+      "section": "Diagnostics Refresh(:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/language/pullDiagnostics.md",
+      "text": "It should be used with absolute care and is useful for situation where a server for example detects a project wide change that requires such a calculation."
+    },
+    {
+      "id": "3.17/diagnostic_refresh/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "diagnostic_refresh",
+      "section": "Diagnostics Refresh(:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/language/pullDiagnostics.md",
+      "text": "a client should pull actively for the document the users types in."
+    },
+    {
+      "id": "3.17/diagnostic_refresh/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "diagnostic_refresh",
+      "section": "Diagnostics Refresh(:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/language/pullDiagnostics.md",
+      "text": "if the server signals inter file dependencies a client should also pull for visible documents to ensure accurate diagnostics."
+    },
+    {
+      "id": "3.17/diagnostic_refresh/SHOULD-004",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "diagnostic_refresh",
+      "section": "Diagnostics Refresh(:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/language/pullDiagnostics.md",
+      "text": "However the pull should happen less frequently."
+    },
+    {
+      "id": "3.17/diagnostic_refresh/SHOULD-005",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "diagnostic_refresh",
+      "section": "Diagnostics Refresh(:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/language/pullDiagnostics.md",
+      "text": "if the server signals workspace pull support a client should also pull for workspace diagnostics."
+    },
+    {
+      "id": "3.17/diagnostic_refresh/SHOULD-006",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "diagnostic_refresh",
+      "section": "Diagnostics Refresh(:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/language/pullDiagnostics.md",
+      "text": "If a server closes a workspace diagnostic pull request the client should re-trigger the request."
+    },
+    {
+      "id": "3.17/textDocument_signatureHelp/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_signatureHelp",
+      "section": "Signature Help Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/signatureHelp.md",
+      "text": "If no signatures are available the signature help request should return `null`."
+    },
+    {
+      "id": "3.17/textDocument_signatureHelp/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_signatureHelp",
+      "section": "Signature Help Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/signatureHelp.md",
+      "text": "Whenever possible implementors should make an active decision about the active signature and shouldn't rely on a default value."
+    },
+    {
+      "id": "3.17/textDocument_signatureHelp/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_signatureHelp",
+      "section": "Signature Help Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/signatureHelp.md",
+      "text": "Since version 3.16.0 the `SignatureInformation` itself provides a `activeParameter` property and it should be used instead of this one."
+    },
+    {
+      "id": "3.17/textDocument_signatureHelp/SHOULD-004",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_signatureHelp",
+      "section": "Signature Help Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/signatureHelp.md",
+      "text": "*Note*: a label of type string should be a substring of its containing signature label."
+    },
+    {
+      "id": "3.17/textDocument_codeAction/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "To ensure that a server is useful in many clients the commands specified in a code actions should be handled by the server and not by the client (see `workspace/executeCommand` and `ServerCapabilities.executeCommandProvider`)."
+    },
+    {
+      "id": "3.17/textDocument_codeAction/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "If the client supports providing edits with a code action then that mode should be used."
+    },
+    {
+      "id": "3.17/textDocument_codeAction/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "In general, a client should offer data support if it offers resolve support."
+    },
+    {
+      "id": "3.17/textDocument_codeAction/SHOULD-004",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "It should also be noted that servers shouldn't alter existing attributes of a code action in a codeAction/resolve request."
+    },
+    {
+      "id": "3.17/textDocument_codeAction/SHOULD-005",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "However server providers should be aware that if the code action is expensive to compute or the edits are huge it might still be beneficial if the result is simply a command and the actual edit is only computed when needed."
+    },
+    {
+      "id": "3.17/textDocument_codeAction/MAY-001",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "CodeActionKinds that this server may return."
+    },
+    {
+      "id": "3.17/textDocument_codeAction/MAY-002",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "The list of kinds may be generic, such as `CodeActionKind.Refactor`, or the server may list out every specific kind they provide."
+    },
+    {
+      "id": "3.17/textDocument_codeAction/SHOULD_NOT-001",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "They should not suppress errors or perform unsafe fixes such as generating new types or classes."
+    },
+    {
+      "id": "3.17/textDocument_codeAction/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "A CodeAction must set either `edit` and/or a `command`."
+    },
+    {
+      "id": "3.17/textDocument_codeAction/SHOULD-006",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "A quick fix should be marked preferred if it properly addresses the underlying error."
+    },
+    {
+      "id": "3.17/textDocument_codeAction/SHOULD-007",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "A refactoring should be marked preferred if it is the most reasonable choice of actions to take."
+    },
+    {
+      "id": "3.17/textDocument_codeAction/SHOULD-008",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "Clients should follow the following guidelines regarding disabled code actions:"
+    },
+    {
+      "id": "3.17/textDocument_codeAction/SHOULD-009",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_codeAction",
+      "section": "Code Action Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/codeAction.md",
+      "text": "- If the user has a keybinding that auto applies a code action and only a disabled code actions are returned, the client should show the user an error message with `reason` in the editor."
+    },
+    {
+      "id": "3.17/textDocument_colorPresentation/MUST_NOT-001",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "textDocument_colorPresentation",
+      "section": "Color Presentation Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/colorPresentation.md",
+      "text": "Edits must not overlap with the main edit nor with themselves."
+    },
+    {
+      "id": "3.17/textDocument_formatting/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_formatting",
+      "section": "Document Formatting Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/formatting.md",
+      "text": "Value-object describing what options formatting should use."
+    },
+    {
+      "id": "3.17/textDocument_onTypeFormatting/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_onTypeFormatting",
+      "section": "Document on Type Formatting Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/onTypeFormatting.md",
+      "text": "A character on which formatting should be triggered, like `{`."
+    },
+    {
+      "id": "3.17/textDocument_onTypeFormatting/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_onTypeFormatting",
+      "section": "Document on Type Formatting Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/onTypeFormatting.md",
+      "text": "The position around which the on type formatting should happen."
+    },
+    {
+      "id": "3.17/textDocument_rename/MAY-001",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "textDocument_rename",
+      "section": "Rename Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/rename.md",
+      "text": "`RenameOptions` may only be specified if the client states that it supports `prepareSupport` in its initial `initialize` request."
+    },
+    {
+      "id": "3.17/textDocument_rename/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_rename",
+      "section": "Rename Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/rename.md",
+      "text": "Renames should be checked and tested before being executed."
+    },
+    {
+      "id": "3.17/textDocument_rename/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_rename",
+      "section": "Rename Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/rename.md",
+      "text": "If the given name is not valid the request must return a ResponseError with an appropriate message set."
+    },
+    {
+      "id": "3.17/textDocument_rename/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_rename",
+      "section": "Rename Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/rename.md",
+      "text": "`null` should be treated the same was as `WorkspaceEdit` with no changes (no change was required)."
+    },
+    {
+      "id": "3.17/textDocument_prepareRename/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_prepareRename",
+      "section": "Prepare Rename Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/rename.md",
+      "text": "If `{ defaultBehavior: boolean }` is returned (since 3.16) the rename position is valid and the client should use its default behavior to compute the rename range."
+    },
+    {
+      "id": "3.17/textDocument_prepareRename/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "textDocument_prepareRename",
+      "section": "Prepare Rename Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/rename.md",
+      "text": "Clients should show the information in their user interface."
+    },
+    {
+      "id": "3.17/textDocument_linkedEditingRange/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "textDocument_linkedEditingRange",
+      "section": "Linked Editing Range(:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/language/linkedEditingRange.md",
+      "text": "The ranges must have identical length and contain identical text content."
+    },
+    {
+      "id": "3.17/workspace_symbol/MAY-001",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "workspace_symbol",
+      "section": "Workspace Symbols Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/workspace/symbol.md",
+      "text": "Clients may send an empty string here to request all symbols."
+    },
+    {
+      "id": "3.17/workspace_configuration/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_configuration",
+      "section": "Configuration Request (:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/workspace/configuration.md",
+      "text": "If a scope URI is provided the client should return the setting scoped to the provided resource."
+    },
+    {
+      "id": "3.17/workspace_configuration/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_configuration",
+      "section": "Configuration Request (:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/workspace/configuration.md",
+      "text": "If the client for example uses EditorConfig to manage its settings the configuration should be returned for the passed resource URI."
+    },
+    {
+      "id": "3.17/workspace_configuration/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_configuration",
+      "section": "Configuration Request (:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/workspace/configuration.md",
+      "text": "If the server still needs to react to configuration changes (since the server caches the result of `workspace/configuration` requests) the server should register for an empty configuration change using the following registration pattern:"
+    },
+    {
+      "id": "3.17/workspace_didChangeWorkspaceFolders/MUST-001",
+      "keyword": "MUST",
+      "severity": "error",
+      "anchor": "workspace_didChangeWorkspaceFolders",
+      "section": "DidChangeWorkspaceFolders Notification (:arrow_right:)",
+      "file": "_specifications/lsp/3.17/workspace/didChangeWorkspaceFolders.md",
+      "text": "The registration parameter must have a `registrations` item of the following form, where `id` is a unique id used to unregister the capability (the example uses a UUID):"
+    },
+    {
+      "id": "3.17/workspace_willCreateFiles/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_willCreateFiles",
+      "section": "WillCreateFiles Request (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/workspace/willCreateFiles.md",
+      "text": "The pattern should be matched ignoring casing."
+    },
+    {
+      "id": "3.17/workspace_executeCommand/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "workspace_executeCommand",
+      "section": "Execute a command (:leftwards_arrow_with_hook:)",
+      "file": "_specifications/lsp/3.17/workspace/executeCommand.md",
+      "text": "Arguments that the command should be invoked with."
+    },
+    {
+      "id": "3.17/workspace_applyEdit/MAY-001",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "workspace_applyEdit",
+      "section": "Applies a WorkspaceEdit (:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/workspace/applyEdit.md",
+      "text": "This may be used by the server for diagnostic logging or to provide a suitable error for a request that triggered the edit."
+    },
+    {
+      "id": "3.17/window_showDocument/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "window_showDocument",
+      "section": "Show Document Request (:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/window/showDocument.md",
+      "text": "An optional property to indicate whether the editor showing the document should take focus or not."
+    },
+    {
+      "id": "3.17/window_workDoneProgress_create/MUST_NOT-001",
+      "keyword": "MUST_NOT",
+      "severity": "error",
+      "anchor": "window_workDoneProgress_create",
+      "section": "Create Work Done Progress (:arrow_right_hook:)",
+      "file": "_specifications/lsp/3.17/window/workDoneProgressCreate.md",
+      "text": "In case an error occurs a server must not send any progress notification using the token provided in the `WorkDoneProgressCreateParams`."
+    },
+    {
+      "id": "3.17/window_workDoneProgress_cancel/MAY-001",
+      "keyword": "MAY",
+      "severity": "info",
+      "anchor": "window_workDoneProgress_cancel",
+      "section": "Cancel a Work Done Progress (:arrow_right:)",
+      "file": "_specifications/lsp/3.17/window/workDoneProgressCancel.md",
+      "text": "The progress need not be marked as `cancellable` to be cancelled and a client may cancel a progress for any number of reasons: in case of error, reloading a workspace etc."
+    },
+    {
+      "id": "3.17/implementationConsiderations/SHOULD-001",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "implementationConsiderations",
+      "section": "Implementation Considerations",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "if a client sends a request to the server and the client state changes in a way that it invalidates the response it should do the following:"
+    },
+    {
+      "id": "3.17/implementationConsiderations/SHOULD-002",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "implementationConsiderations",
+      "section": "Implementation Considerations",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "If necessary the client should resend the request."
+    },
+    {
+      "id": "3.17/implementationConsiderations/SHOULD-003",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "implementationConsiderations",
+      "section": "Implementation Considerations",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "servers should therefore not decide by themselves to cancel requests simply due to that fact that a state change notification is detected in the queue."
+    },
+    {
+      "id": "3.17/implementationConsiderations/SHOULD_NOT-001",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "implementationConsiderations",
+      "section": "Implementation Considerations",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "If clients receive a `ContentModified` error, it generally should not show it in the UI for the end-user."
+    },
+    {
+      "id": "3.17/implementationConsiderations/SHOULD-004",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "implementationConsiderations",
+      "section": "Implementation Considerations",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "It should be noted that for all position based requests it might be especially hard for clients to re-craft a request."
+    },
+    {
+      "id": "3.17/implementationConsiderations/SHOULD_NOT-002",
+      "keyword": "SHOULD_NOT",
+      "severity": "warning",
+      "anchor": "implementationConsiderations",
+      "section": "Implementation Considerations",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "a client should not send resolve requests for out of date objects (for example, code lenses, ...)."
+    },
+    {
+      "id": "3.17/implementationConsiderations/SHOULD-005",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "implementationConsiderations",
+      "section": "Implementation Considerations",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "if a client notices that a server exits unexpectedly, it should try to restart the server."
+    },
+    {
+      "id": "3.17/implementationConsiderations/SHOULD-006",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "implementationConsiderations",
+      "section": "Implementation Considerations",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "However clients should be careful not to restart a crashing server endlessly."
+    },
+    {
+      "id": "3.17/implementationConsiderations/SHOULD-007",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "implementationConsiderations",
+      "section": "Implementation Considerations",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "To support the case that the editor starting a server crashes an editor should also pass its process id to the server."
+    },
+    {
+      "id": "3.17/implementationConsiderations/SHOULD-008",
+      "keyword": "SHOULD",
+      "severity": "warning",
+      "anchor": "implementationConsiderations",
+      "section": "Implementation Considerations",
+      "file": "_specifications/lsp/3.17/specification.md",
+      "text": "The process id passed on the command line should be the same as the one passed in the initialize parameters."
+    }
+  ]
+}

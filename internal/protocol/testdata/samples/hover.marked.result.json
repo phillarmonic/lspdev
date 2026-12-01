@@ -1,0 +1,7 @@
+{
+  "method": "textDocument/hover",
+  "part": "result",
+  "value": {
+    "contents": ["plain text", {"language": "go", "value": "var x int"}]
+  }
+}

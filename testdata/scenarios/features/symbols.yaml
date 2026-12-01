@@ -1,0 +1,34 @@
+# Document symbols, folding ranges, and semantic tokens.
+schema_version: 1
+name: symbols
+target: {command: [go, run, ../../servers/lablsp]}
+spec: [3.17, "3.18"]
+client_profiles: [minimal, vscode]
+workspace:
+  files:
+    main.lab: |
+      let {[x}x{x]} = 1
+      let {[y}y{y]} = x
+cases:
+  - name: one symbol per definition
+    steps:
+      - document_symbol: {doc: main.lab}
+        assert:
+          - symbols:
+              - {name: x, kind: variable, detail: "1"}
+              - {name: y, kind: variable, detail: x}
+          - labels: {order: [x, y]}
+          - range: x
+            path: $[0].selectionRange
+  - name: a run of let lines folds
+    steps:
+      - folding_range: {doc: main.lab}
+        assert:
+          - equals: [{startLine: 0, endLine: 1}]
+  - name: semantic tokens come in fives
+    steps:
+      - semantic_tokens: {doc: main.lab}
+        assert:
+          - exists: true
+            path: $.data
+          - no_violations: true

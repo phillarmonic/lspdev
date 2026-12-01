@@ -1,0 +1,73 @@
+{
+  "capabilities": {
+    "codeActionProvider": {
+      "codeActionKinds": [
+        "quickfix",
+        "refactor.extract",
+        "source.fixAll"
+      ],
+      "resolveProvider": true
+    },
+    "completionProvider": {
+      "resolveProvider": true
+    },
+    "definitionProvider": true,
+    "diagnosticProvider": {
+      "identifier": "lab",
+      "interFileDependencies": false,
+      "workspaceDiagnostics": true
+    },
+    "documentFormattingProvider": true,
+    "documentSymbolProvider": true,
+    "executeCommandProvider": {
+      "commands": [
+        "lab.defineAll"
+      ]
+    },
+    "foldingRangeProvider": true,
+    "hoverProvider": true,
+    "positionEncoding": "utf-16",
+    "referencesProvider": true,
+    "renameProvider": true,
+    "semanticTokensProvider": {
+      "full": true,
+      "legend": {
+        "tokenModifiers": [
+          "declaration"
+        ],
+        "tokenTypes": [
+          "variable",
+          "keyword",
+          "number",
+          "comment"
+        ]
+      }
+    },
+    "textDocumentSync": {
+      "change": 2,
+      "openClose": true
+    }
+  },
+  "client": "vscode",
+  "incomplete": false,
+  "incomplete_reasons": [],
+  "position_encoding": "utf-16",
+  "registrations": [
+    {
+      "method": "workspace/didChangeWatchedFiles",
+      "options": {
+        "watchers": [
+          {
+            "globPattern": "**/*.lab"
+          }
+        ]
+      }
+    }
+  ],
+  "schema_version": 1,
+  "server": {
+    "name": "lablsp",
+    "version": "0.1.0"
+  },
+  "spec": "3.17"
+}

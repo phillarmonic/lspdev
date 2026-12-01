@@ -1,0 +1,20 @@
+# Lock the lab server's interface inside a suite: the snapshot step
+# records what the server advertises, in the same form `lspdev snapshot`
+# writes, and the golden file is that snapshot.
+schema_version: 1
+name: lab interface
+target: {command: [go, run, ../servers/lablsp]}
+spec: ["3.17"]
+client_profiles: [vscode]
+workspace:
+  files:
+    main.lab: "let x = 1\n"
+cases:
+  - name: the interface is unchanged
+    steps:
+      # Pulling diagnostics gives the server time to register its file
+      # watcher after initialized.
+      - diagnostics: {doc: main.lab, mode: pull}
+      - snapshot: {}
+        assert:
+          - golden: lab-vscode-3.17.json

@@ -1,0 +1,9 @@
+plain ascii line
+café naïve résumé
+café with combining acute
+日本語のテキスト
+emoji 😀 and 🧑‍💻 zwjflags 🇧🇷 👍🏽
+مرحبا RTL שלום
+math 𝐀𝐁 tab	here
+
+last line without break

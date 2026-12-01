@@ -1,0 +1,19 @@
+schema_version: "1"
+name: 42
+target:
+  command: [lablsp, 7]
+spec: [3.17, true]
+workspace:
+  files:
+    a.lab: [not, text]
+cases:
+  - name: types
+    steps:
+      hover: {doc: a.lab, at: 3}
+  - name: more types
+    steps:
+      - hover: {doc: a.lab, at: [0, 0]}
+        assert:
+          - count: "two"
+          - exists: yes please
+      - formatting: {doc: a.lab, options: {tab_size: 2.5}}

@@ -1,0 +1,31 @@
+{
+  "method": "textDocument/publishDiagnostics",
+  "part": "params",
+  "value": {
+    "uri": "file:///work/project/main.go",
+    "version": 7,
+    "diagnostics": [
+      {
+        "range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 4}},
+        "severity": 1,
+        "code": 1001,
+        "codeDescription": {"href": "https://example.invalid/rules/1001"},
+        "source": "lab",
+        "message": "expected package clause",
+        "tags": [1],
+        "relatedInformation": [
+          {
+            "location": {"uri": "file:///work/project/other.go", "range": {"start": {"line": 1, "character": 0}, "end": {"line": 1, "character": 3}}},
+            "message": "first declared here"
+          }
+        ],
+        "data": null
+      },
+      {
+        "range": {"start": {"line": 4, "character": 2}, "end": {"line": 4, "character": 2}},
+        "message": "",
+        "code": "style"
+      }
+    ]
+  }
+}

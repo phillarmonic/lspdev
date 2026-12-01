@@ -1,0 +1,29 @@
+# Hover on the lab language server.
+schema_version: 1
+name: hover
+target: {command: [go, run, ../../servers/lablsp]}
+spec: [3.17, "3.18"]
+client_profiles: [minimal, vscode]
+workspace:
+  files:
+    main.lab: |
+      let x = 1
+      let y = {[x_use}x{x_use]} + {|z}z
+cases:
+  - name: hover shows the definition
+    steps:
+      - hover: {doc: main.lab, at: x_use}
+        assert:
+          - text: {contains: "let x = 1"}
+          - range: x_use
+          - no_violations: true
+  - name: hover on an undefined name
+    steps:
+      - hover: {doc: main.lab, at: z}
+        assert:
+          - text: {contains: "undefined: z"}
+  - name: no hover between names
+    steps:
+      - hover: {doc: main.lab, at: {find: "= 1"}}
+        assert:
+          - equals: null

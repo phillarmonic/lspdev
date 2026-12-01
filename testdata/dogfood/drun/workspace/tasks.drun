@@ -1,0 +1,9 @@
+version: 2.0
+
+task "<<[build_name>>build<<build_name]>>" means "Build the project":
+	<<[info_stmt>><<|info_kw>>info<<info_stmt]>> "Building"
+
+task "release":
+	depends on <<|dep>>build
+	call task "<<|call>>build"
+	info "Released"

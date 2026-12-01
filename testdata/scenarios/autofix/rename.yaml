@@ -1,0 +1,21 @@
+# A rename that reaches two documents. Lab files share one namespace, so
+# the edit covers every open document that uses the name.
+schema_version: 1
+name: multi-file rename
+target: {command: [go, run, ../../servers/lablsp]}
+spec: [3.17, "3.18"]
+client_profiles: [minimal, vscode]
+workspace:
+  files:
+    main.lab: |
+      let {|count}count = 1
+      let y = count + count
+    use.lab: |
+      let z = count
+cases:
+  - name: rename across documents
+    steps:
+      - open: {doc: use.lab}
+      - rename: {doc: main.lab, at: count, new_name: total, apply: true}
+        assert:
+          - after: golden/rename-total

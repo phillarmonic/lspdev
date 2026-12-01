@@ -1,0 +1,28 @@
+# Resource operations: a refactoring that creates defs.lab and moves the
+# definitions into it. The lab offers it only to clients that support
+# versioned edits with create, so this runs as vscode.
+schema_version: 1
+name: extract to a new file
+target: {command: [go, run, ../../servers/lablsp]}
+spec: [3.17, "3.18"]
+client_profiles: [vscode]
+workspace:
+  files:
+    main.lab: |
+      let {[first}x{first]} = 1
+      let y = x
+      # done
+cases:
+  - name: move definitions to defs.lab
+    steps:
+      - code_action:
+          doc: main.lab
+          range: first
+          only: [refactor.extract]
+          select: {title: Move definitions to defs.lab}
+          apply: true
+        assert:
+          - subset:
+              edit:
+                documentChanges: [{kind: create}]
+          - after: golden/extract

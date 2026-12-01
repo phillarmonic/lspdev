@@ -1,0 +1,9 @@
+{
+  "method": "textDocument/hover",
+  "part": "params",
+  "value": {
+    "textDocument": {"uri": "file:///work/project/main.go"},
+    "position": {"line": 0, "character": 12},
+    "workDoneToken": "tok-1"
+  }
+}

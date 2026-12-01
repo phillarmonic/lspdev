@@ -1,0 +1,23 @@
+schema_version: 1
+name: references
+target:
+  profile: lab
+workspace:
+  files:
+    a.lab: "let {|a}a = {[b}1{b]}\n"
+    bad.lab: "let {|a}a = {|a}1\n"
+    ../escape.lab: "x\n"
+cases:
+  - name: refs
+    steps:
+      - hover: {doc: a.lab, at: missing}
+      - hover: {doc: a.lab, at: {find: nowhere}}
+      - hover: {doc: a.lab, at: {line: 0}}
+      - hover: {doc: a.lab, at: {line: 9, character: 0}}
+      - hover: {doc: a.lab, at: {marker: a, find: a}}
+      - hover: {doc: a.lab, at: {line: 0, character: 1, encoding: utf-7}}
+      - hover: {doc: other.lab, at: a}
+      - code_action: {doc: a.lab, range: a}
+      - code_action: {doc: a.lab, range: {start: a}}
+      - change: {doc: a.lab, text: "let {|c}c = 2\n"}
+      - hover: {doc: a.lab, at: a}

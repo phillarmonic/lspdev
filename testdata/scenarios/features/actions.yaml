@@ -1,0 +1,32 @@
+# Code actions with select and resolve, and pull diagnostics.
+schema_version: 1
+name: actions
+target: {command: [go, run, ../../servers/lablsp]}
+spec: [3.17, "3.18"]
+client_profiles: [minimal, vscode]
+workspace:
+  files:
+    main.lab: |
+      let y = {[z}z{z]} + 1
+cases:
+  - name: a quick fix for an undefined name
+    steps:
+      - diagnostics: {doc: main.lab, mode: pull}
+        assert:
+          - diagnostics:
+              exact: true
+              items: [{range: z, code: undefined}]
+      - code_action: {doc: main.lab, range: z}
+        assert:
+          - labels: {include: ["Define z"]}
+      - code_action:
+          doc: main.lab
+          range: z
+          only: [quickfix]
+          select: {kind: quickfix, preferred: true}
+          resolve: true
+        assert:
+          - equals: "Define z"
+            path: $.title
+          - exists: true
+            path: $.edit

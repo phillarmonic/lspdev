@@ -1,0 +1,9 @@
+fn greet(name: str) -> str {
+    let msg = "héllo, " + name;
+    return msg;
+}
+
+fn main() {
+    // literal {|braces} survive the escape
+    greet("🎉")
+}

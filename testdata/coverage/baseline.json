@@ -1,0 +1,38 @@
+{
+  "3.17": [
+    "3.17/requestMessage/MUST-001",
+    "3.17/responseMessage/MUST-001",
+    "3.17/responseMessage/MUST_NOT-001",
+    "3.17/dollarRequests/MUST-001",
+    "3.17/textEditArray/MUST-001",
+    "3.17/initialize/SHOULD-002",
+    "3.17/initialize/SHOULD-006",
+    "3.17/shutdown/SHOULD-002",
+    "3.17/exit/SHOULD-001",
+    "3.17/textDocument_foldingRange/MUST-001",
+    "3.17/textDocument_foldingRange/MUST-002",
+    "3.17/textDocument_documentSymbol/MUST-001",
+    "3.17/textDocument_semanticTokens/MUST-003",
+    "3.17/textDocument_completion/MUST-001",
+    "3.17/textDocument_completion/MUST-002",
+    "3.17/textDocument_codeAction/SHOULD-001"
+  ],
+  "3.18": [
+    "3.18/requestMessage/MUST-001",
+    "3.18/responseMessage/MUST-001",
+    "3.18/responseMessage/MUST_NOT-001",
+    "3.18/dollarRequests/MUST-001",
+    "3.18/textEditArray/MUST-001",
+    "3.18/initialize/SHOULD-002",
+    "3.18/initialize/SHOULD-006",
+    "3.18/shutdown/SHOULD-002",
+    "3.18/exit/SHOULD-001",
+    "3.18/textDocument_foldingRange/MUST-001",
+    "3.18/textDocument_foldingRange/MUST-002",
+    "3.18/textDocument_documentSymbol/MUST-001",
+    "3.18/textDocument_semanticTokens/MUST-003",
+    "3.18/textDocument_completion/MUST-001",
+    "3.18/textDocument_completion/MUST-002",
+    "3.18/textDocument_codeAction/SHOULD-001"
+  ]
+}

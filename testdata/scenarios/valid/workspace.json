@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "workspace directory",
+  "target": {"profile": "lab"},
+  "spec": "all",
+  "client_profiles": ["all"],
+  "workspace": {"dir": "workspace"},
+  "cases": [
+    {
+      "name": "definition across the directory",
+      "steps": [
+        {
+          "definition": {"doc": "main.lab", "at": "x_use"},
+          "assert": [
+            {"locations": [{"doc": "main.lab", "range": {"start": "x_def", "end": {"find": " = 1"}}}]}
+          ]
+        },
+        {"diagnostics": {"doc": "main.lab", "mode": "pull"}, "assert": [{"diagnostics": {"exact": true}}]}
+      ]
+    }
+  ]
+}

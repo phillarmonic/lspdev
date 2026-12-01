@@ -1,0 +1,23 @@
+# workspace/executeCommand. The lab's command edits through
+# workspace/applyEdit, which only the vscode profile offers.
+schema_version: 1
+name: commands
+target: {command: [go, run, ../../servers/lablsp]}
+spec: [3.17, "3.18"]
+client_profiles: [vscode]
+workspace:
+  files:
+    main.lab: |
+      let y = z + w
+cases:
+  - name: define all undefined names
+    steps:
+      - open: {doc: main.lab}
+      - execute_command:
+          command: lab.defineAll
+          arguments: ["${root_uri}/main.lab"]
+        assert:
+          - equals: null
+      - diagnostics: {doc: main.lab, mode: pull}
+        assert:
+          - diagnostics: {exact: true}

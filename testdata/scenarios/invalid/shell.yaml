@@ -1,0 +1,15 @@
+schema_version: 1
+name: shell
+target:
+  command: lablsp --stdio
+workspace:
+  files:
+    a.lab: "let a = 1\n"
+cases:
+  - name: shell
+    shell: rm -rf /
+    steps:
+      - run: make build
+      - request:
+          method: lab/x
+          params: {shell: allowed, because: params are protocol data}
