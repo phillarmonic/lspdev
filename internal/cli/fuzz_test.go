@@ -40,8 +40,9 @@ func TestFuzzCommandFindsAndWritesAReproducer(t *testing.T) {
 		t.Fatalf("reproducer %s, %v", b, err)
 	}
 	// The reproducer fails against the lab that crashes.
-	if code, stdout, _ = run("test", out); code == 0 {
-		t.Fatalf("the reproducer passed:\n%s", stdout)
+	if code, stdout, stderr = run("test", out); code == 0 {
+		repro, _ := os.ReadFile(out)
+		t.Fatalf("the reproducer passed:\n%s%s\n--- reproducer ---\n%s", stdout, stderr, repro)
 	}
 	// A second run never overwrites it.
 	if code, _, _ = run(append([]string{"fuzz", "--seed", "1", "--ext", "lab", "--out", out, "--"}, lab...)...); code != 2 {
