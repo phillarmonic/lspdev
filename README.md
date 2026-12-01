@@ -30,7 +30,7 @@ $ echo $?
 
 The same fix is offered in both workspace files, so one fault produces three
 violations across two rules. The lab server ships in this repository with 49
-named faults, one per rule it breaks, so you can reproduce this transcript from a checkout. The [first check tutorial](docs/tutorials/first-check.md) walks through it.
+named faults, one per rule it breaks, so you can reproduce this transcript from a checkout. The [first check tutorial](https://phillarmonic.github.io/lspdev/tutorials/first-check/) walks through it.
 
 ## Install
 
@@ -43,7 +43,7 @@ lspdev version
 ```
 
 From a checkout, `xdrun install` does the same. Other options are on the
-[installation page](docs/reference/installation.md).
+[installation page](https://phillarmonic.github.io/lspdev/reference/installation/).
 
 ## What the numbers are
 
@@ -69,7 +69,7 @@ From a checkout, `xdrun install` does the same. Other options are on the
 | `inspect`, `request`, `hover`, `diagnostics`, `actions` | One-shot probes for when you are debugging by hand                                                                                                              |
 
 Go servers can run the same suites and checks from `go test` through the
-[`lspdevtest`](docs/reference/lspdevtest.md) package, in process or against a
+[`lspdevtest`](https://phillarmonic.github.io/lspdev/reference/lspdevtest/) package, in process or against a
 binary.
 
 ```mermaid
@@ -92,7 +92,7 @@ flowchart LR
 | Tests written in a general-purpose language   | Go only, through `lspdevtest` | Yes, Python and pytest        | No                   | Yes                         |
 | Shows how the result renders in a real editor | No                            | No                            | Yes                  | No                          |
 
-The [comparison page](docs/compare.md) covers each alternative and when to
+The [comparison page](https://phillarmonic.github.io/lspdev/compare/) covers each alternative and when to
 pick it instead.
 
 ## For CI and coding agents
@@ -103,8 +103,8 @@ assertion, 40 for an interface change, 50 for a blown budget, 60 for an
 indeterminate result. `--format json` prints one deterministic envelope per
 command. The conventions match [mcpdev](https://github.com/phillarmonic/mcpdev),
 its sibling for Model Context Protocol servers. See
-[GitHub Actions](docs/guides/github-actions.md) and
-[AI agents](docs/guides/ai-agents.md).
+[GitHub Actions](https://phillarmonic.github.io/lspdev/guides/github-actions/) and
+[AI agents](https://phillarmonic.github.io/lspdev/guides/ai-agents/).
 
 ## What it does not do
 
@@ -113,31 +113,31 @@ its sibling for Model Context Protocol servers. See
 - It speaks stdio and TCP. Named pipes and Node IPC are out of scope (for now).
 - It does not check every requirement yet: 11 of 50 MUSTs and 5 of 162 SHOULDs
   in 3.17 are tied to a rule today. The shape rules validate every message
-  against the metaModel on top of that. [Spec coverage](docs/reference/spec-coverage.md)
+  against the metaModel on top of that. [Spec coverage](https://phillarmonic.github.io/lspdev/reference/spec-coverage/)
   lists exactly what is and is not checked.
 
-More in the [FAQ](docs/faq.md).
+More in the [FAQ](https://phillarmonic.github.io/lspdev/faq/).
 
 ## Documentation
 
-| Topic | Page |
-| --- | --- |
-| Install and `version` | [Installation](docs/reference/installation.md) |
-| Your first check | [Tutorial](docs/tutorials/first-check.md) |
-| Zero-authoring conformance | [Check](docs/guides/check.md) |
-| Scenario suites | [Declarative tests](docs/guides/testing.md) |
-| Autofixes and rename | [Autofixes](docs/guides/autofixes.md) |
-| Testing from Go | [`lspdevtest`](docs/reference/lspdevtest.md) |
-| Proxy, record, and replay | [Recordings](docs/guides/recordings.md) |
-| Interface snapshots | [Snapshots and diffs](docs/guides/snapshots-and-diffs.md) |
-| Performance budgets | [Bench](docs/guides/bench.md) |
-| Watch and rebuild | [Watch](docs/guides/watch.md) |
-| Commands, output, exit classes | [CLI reference](docs/reference/cli/index.md) |
-| Every rule | [Conformance rules](docs/reference/conformance-rules.md) |
-| Versions, transports, platforms | [Compatibility](docs/reference/compatibility.md) |
-| GitHub Actions | [GitHub Actions](docs/guides/github-actions.md) |
-| AI agents and the skill | [AI agents](docs/guides/ai-agents.md) |
-| When something goes wrong | [Troubleshooting](docs/guides/troubleshooting.md) |
+| Topic                           | Page                                                                                     |
+| ------------------------------- | ---------------------------------------------------------------------------------------- |
+| Install and `version`           | [Installation](https://phillarmonic.github.io/lspdev/reference/installation/)            |
+| Your first check                | [Tutorial](https://phillarmonic.github.io/lspdev/tutorials/first-check/)                 |
+| Zero-authoring conformance      | [Check](https://phillarmonic.github.io/lspdev/guides/check/)                             |
+| Scenario suites                 | [Declarative tests](https://phillarmonic.github.io/lspdev/guides/testing/)               |
+| Autofixes and rename            | [Autofixes](https://phillarmonic.github.io/lspdev/guides/autofixes/)                     |
+| Testing from Go                 | [`lspdevtest`](https://phillarmonic.github.io/lspdev/reference/lspdevtest/)              |
+| Proxy, record, and replay       | [Recordings](https://phillarmonic.github.io/lspdev/guides/recordings/)                   |
+| Interface snapshots             | [Snapshots and diffs](https://phillarmonic.github.io/lspdev/guides/snapshots-and-diffs/) |
+| Performance budgets             | [Bench](https://phillarmonic.github.io/lspdev/guides/bench/)                             |
+| Watch and rebuild               | [Watch](https://phillarmonic.github.io/lspdev/guides/watch/)                             |
+| Commands, output, exit classes  | [CLI reference](https://phillarmonic.github.io/lspdev/reference/cli/)                    |
+| Every rule                      | [Conformance rules](https://phillarmonic.github.io/lspdev/reference/conformance-rules/)  |
+| Versions, transports, platforms | [Compatibility](https://phillarmonic.github.io/lspdev/reference/compatibility/)          |
+| GitHub Actions                  | [GitHub Actions](https://phillarmonic.github.io/lspdev/guides/github-actions/)           |
+| AI agents and the skill         | [AI agents](https://phillarmonic.github.io/lspdev/guides/ai-agents/)                     |
+| When something goes wrong       | [Troubleshooting](https://phillarmonic.github.io/lspdev/guides/troubleshooting/)         |
 
 ## Development
 
@@ -150,7 +150,7 @@ xdrun ci
 
 `xdrun ci` is the required gate: vet, lint, tests, spec coverage baseline,
 build, security, and a strict documentation build. Changes are recorded in
-[CHANGELOG.md](CHANGELOG.md), and [Contributing](docs/contributing/index.md)
+[CHANGELOG.md](CHANGELOG.md), and [Contributing](https://phillarmonic.github.io/lspdev/contributing/)
 covers the architecture and how to add a rule.
 
 ## License

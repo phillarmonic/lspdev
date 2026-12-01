@@ -1,6 +1,7 @@
 package cli_test
 
 import (
+	json "encoding/json/v2"
 	"os"
 	"path/filepath"
 	"strings"
@@ -9,12 +10,30 @@ import (
 	"github.com/phillarmonic/lspdev/internal/testkit"
 )
 
+// fuzzJSON is the part of fuzz's JSON result the tests read.
+type fuzzJSON struct {
+	Result struct {
+		Reproducer string `json:"reproducer"`
+		Finding    struct {
+			Kind string `json:"kind"`
+		} `json:"finding"`
+		Seed int `json:"seed"`
+	} `json:"result"`
+	ExitCode int `json:"exit_code"`
+}
+
 func TestFuzzCommandFindsAndWritesAReproducer(t *testing.T) {
 	out := filepath.Join(t.TempDir(), "repro.yaml")
 	lab := testkit.LabSpec(t, "stress.panic-on-edit").Argv
 	code, stdout, stderr := run(append([]string{"--format", "json", "fuzz", "--seed", "1", "--ext", "lab", "--out", out, "--"}, lab...)...)
-	if code != 30 || !strings.Contains(stdout, `"kind":"crash"`) || !strings.Contains(stdout, `"reproducer":"`+out+`"`) || !strings.Contains(stdout, `"seed":1`) {
-		t.Fatalf("exit %d\n%s%s", code, stdout, stderr)
+	// The reproducer path is compared as a decoded field: on Windows the raw
+	// JSON escapes the path's backslashes, so a substring match would miss it.
+	var got fuzzJSON
+	if err := json.Unmarshal([]byte(stdout), &got); err != nil {
+		t.Fatalf("exit %d, not JSON: %v\n%s%s", code, err, stdout, stderr)
+	}
+	if code != 30 || got.ExitCode != 30 || got.Result.Finding.Kind != "crash" || got.Result.Seed != 1 || got.Result.Reproducer != out {
+		t.Fatalf("exit %d: %+v\n%s", code, got, stderr)
 	}
 	b, err := os.ReadFile(out)
 	if err != nil || !strings.Contains(string(b), "textDocument/didChange") {

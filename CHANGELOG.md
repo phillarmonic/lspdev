@@ -8,8 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `xdrun prepare-release` cuts a release from the changelog: it refuses a version that is not newer than the latest tag, promotes `Unreleased` into a dated section, aligns the version in every file, and runs `xdrun ci`. `xdrun release-notes` turns the promoted section into the GitHub release body, so the release page describes the change instead of listing pull request titles.
-
 ## [0.1.0] - 2026-12-01
 
 ### Added
@@ -24,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Documentation for installation, the first-check tutorial, GitHub Actions, and AI agents, which were placeholders, plus a comparison page and an FAQ.
 - `xdrun pack` cross-compiles checksummed archives for Linux, macOS, and Windows on amd64 and arm64 into `dist/`, with a `SHA256SUMS` file in GNU format. It stamps version, commit, and build time by ldflags, then unpacks the host archive and asserts the stamped commit and `build_time_policy` before finishing. A tag-triggered release workflow re-runs `xdrun ci` and publishes the archives with the changelog section as release notes.
 - The scenario suite JSON Schema is published at [schemas/suite.v1.json](https://phillarmonic.github.io/lspdev/schemas/suite.v1.json) so an editor validates a suite as it is typed. A test fails when the site copy differs from the embedded schema or when `$id` stops naming that URL.
+- `xdrun prepare-release` cuts a release from the changelog: it refuses a version that is not newer than the latest tag, promotes `Unreleased` into a dated section, aligns the version in every file, and runs `xdrun ci`. `xdrun release-notes` turns the promoted section into the GitHub release body, so the release page describes the change instead of listing pull request titles.
 
 ### Fixed
 
