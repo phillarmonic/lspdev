@@ -2,6 +2,7 @@ package lab
 
 import (
 	"context"
+	json "encoding/json/v2"
 	"strings"
 
 	"github.com/phillarmonic/lspdev/internal/jsonrpc"
@@ -35,8 +36,20 @@ func (s *server) stressTrack(m *jsonrpc.Message) {
 // has moved on.
 func (s *server) stressFault(ctx context.Context, m *jsonrpc.Message) error {
 	if s.faults.on(faultPanicOnEdit) && m.Method == "textDocument/didChange" {
-		if strings.Contains(string(m.Params), panicMarker) {
-			panic("lab fault: stress.panic-on-edit: an edit inserted " + panicMarker)
+		// Read the inserted text, not the whole message: a document URI can
+		// carry the marker, as a Windows short temp path (RUNNER~1) does,
+		// and that is not an edit.
+		var change struct {
+			ContentChanges []struct {
+				Text string `json:"text"`
+			} `json:"contentChanges"`
+		}
+		if err := json.Unmarshal(m.Params, &change); err == nil {
+			for _, c := range change.ContentChanges {
+				if strings.Contains(c.Text, panicMarker) {
+					panic("lab fault: stress.panic-on-edit: an edit inserted " + panicMarker)
+				}
+			}
 		}
 	}
 	if m.ID != nil && m.Method != "exit" && s.hung.Load() {

@@ -48,6 +48,31 @@ func TestLabSmoke(t *testing.T) {
 	}
 }
 
+// TestLabPanicFaultIgnoresTheURI: the fault fires on the text an edit
+// inserts, not on any marker in the message. A Windows runner's short temp
+// path (C:\Users\RUNNER~1\...) puts the marker in every document URI there,
+// which used to crash every edit and made a shrunk reproducer unreplayable.
+func TestLabPanicFaultIgnoresTheURI(t *testing.T) {
+	s := startLab(t, LabSpec(t, "stress.panic-on-edit"))
+	s.open(map[string]any{})
+	uri := "file:///lab/RUNNER~1/main.lab"
+	s.notify("textDocument/didOpen", map[string]any{
+		"textDocument": map[string]any{"uri": uri, "languageId": "lab", "version": 1, "text": "let x = 1\n"},
+	})
+	s.notify("textDocument/didChange", map[string]any{
+		"textDocument":   map[string]any{"uri": uri, "version": 2},
+		"contentChanges": []any{map[string]any{"text": "let y = 2\n"}},
+	})
+	// The server still answers, so the fault did not fire on the URI.
+	s.call("textDocument/hover", map[string]any{
+		"textDocument": map[string]any{"uri": uri},
+		"position":     map[string]any{"line": 0, "character": 4},
+	})
+	if code := s.shutdown(); code != 0 {
+		t.Fatalf("exit code %d", code)
+	}
+}
+
 // TestLabAnswersEveryAdvertisedMethod is the acceptance check: with no
 // faults, every method the lab server advertises answers with a result
 // the 3.17 metaModel accepts, and so do the messages it sends unasked.
