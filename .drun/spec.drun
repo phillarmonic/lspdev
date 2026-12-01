@@ -14,6 +14,17 @@ project "lspdev" version "0.1.0":
 		gosec provision
 		govulncheck provision
 
+	scm:
+		git:
+			github:
+				lspdev:
+					default: https
+					https: "https://github.com/phillarmonic/lspdev.git"
+					ssh: "git@github.com:phillarmonic/lspdev.git"
+					cli:
+						repository: "phillarmonic/lspdev"
+						host: "github.com"
+
 task "default" means "Show available project automation":
 	info "Run xdrun --list to inspect tasks"
 
@@ -65,6 +76,28 @@ task "matrix" means "Run process, transport, URI, and CLI tests on this OS":
 
 task "pack" means "Build checksummed release archives into dist":
 	run "go run ./internal/release/cmd/pack"
+
+task "prepare-release" means "Prepare and verify a developer-selected release version":
+	requires $version as string matching semver_optional_v
+	set $release_version to "{$version without prefix 'v'}"
+	confirm "Prepare release v{$release_version}?" defaults to "yes"
+	step "Preflight. Proposed version: v{$release_version}"
+	git ensure $release_version is newer than latest version from lspdev
+	step "Promoting the changelog and aligning every version site"
+	promote changelog "CHANGELOG.md" to version "{$release_version}"
+	update project version to "{$release_version}"
+	update match "(?m)^\tdefaultVersion = \x22(?P<value>[^\x22]+)\x22$" in "internal/version/info.go" to "{$release_version}" or fail
+	update match "(?m)^version = \x22(?P<value>[^\x22]+)\x22$" in "pyproject.toml" to "{$release_version}" or fail
+	# The lock's project entry is bumped in place: `uv lock` also prunes an
+	# unrelated platform wheel, which is churn a release commit should not carry.
+	update match "name = \x22lspdev\x22\nversion = \x22(?P<value>[^\x22]+)\x22" in "uv.lock" to "{$release_version}" or fail
+	update match "(?m)^        run: go install github\.com/phillarmonic/lspdev/cmd/lspdev@v(?P<value>[0-9]+\.[0-9]+\.[0-9]+)$" in "docs/guides/github-actions.md" to "{$release_version}" or fail
+	update match "(?m)^Replace .v(?P<value>[0-9]+\.[0-9]+\.[0-9]+). with the version you tested against\. Pinning means a new$" in "docs/guides/github-actions.md" to "{$release_version}" or fail
+	update match "(?m)^          version=(?P<value>[0-9]+\.[0-9]+\.[0-9]+)$" in "docs/guides/github-actions.md" to "{$release_version}" or fail
+	update match "(?m)^`@v(?P<value>[0-9]+\.[0-9]+\.[0-9]+)`, so a new release never changes a passing build\.$" in "docs/reference/installation.md" to "{$release_version}" or fail
+	step "Running the quality gate on the release commit"
+	call task ci
+	success "Release {$release_version} is prepared. Review, commit, then tag the commit to publish."
 
 task "release-notes" means "Write the GitHub release body from the promoted changelog section":
 	requires $version as string matching semver_optional_v
