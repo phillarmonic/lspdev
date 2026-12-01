@@ -53,7 +53,7 @@ type basicLimitInformation struct { //nolint:govet // fieldalignment: C layout o
 	SchedulingClass         uint32
 }
 
-type extendedLimitInformation struct { //nolint:govet // fieldalignment: C layout of JOBOBJECT_EXTENDED_LIMIT_INFORMATION
+type extendedLimitInformation struct {
 	BasicLimitInformation basicLimitInformation
 	IoInfo                ioCounters
 	ProcessMemoryLimit    uintptr
@@ -84,10 +84,14 @@ func (s *sysState) attach(p *os.Process) error {
 	var info extendedLimitInformation
 	info.BasicLimitInformation.LimitFlags = jobObjectLimitKillOnJobClose
 	ok, _, err := procSetInformationJobObject.Call(job, jobObjectExtendedLimitInformation,
-		uintptr(unsafe.Pointer(&info)), unsafe.Sizeof(info))
+		uintptr(unsafe.Pointer(&info)), unsafe.Sizeof(info)) //nolint:gosec // G103: Windows reads this fixed C-layout struct during the call.
 	if ok == 0 {
 		_ = syscall.CloseHandle(syscall.Handle(job))
 		return err
+	}
+	if p.Pid < 0 || uint64(p.Pid) > uint64(^uint32(0)) {
+		_ = syscall.CloseHandle(syscall.Handle(job))
+		return errors.New("process: PID does not fit a Windows process ID")
 	}
 	h, err := syscall.OpenProcess(processSetQuota|processTerminate, false, uint32(p.Pid))
 	if err != nil {
