@@ -32,7 +32,7 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
-      - uses: astral-sh/setup-uv@v9
+      - uses: astral-sh/setup-uv@v10.4.1
         with:
           enable-cache: true
       - name: Set up xdrun
@@ -71,6 +71,10 @@ jobs:
         run: |
           go install github.com/securego/gosec/v2/cmd/gosec@${{ env.GOSEC_VERSION }}
           go install golang.org/x/vuln/cmd/govulncheck@${{ env.GOVULNCHECK_VERSION }}
+      # The pull request workflow runs `matrix` before `ci`, so without it here a
+      # tag could publish a commit whose Linux process or transport tests fail.
+      - name: Cross-platform tests
+        run: xdrun matrix
       - name: Verify
         run: xdrun ci
 
@@ -86,7 +90,7 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
-      - uses: astral-sh/setup-uv@v9
+      - uses: astral-sh/setup-uv@v10.4.1
         with:
           enable-cache: true
       - name: Set up xdrun
