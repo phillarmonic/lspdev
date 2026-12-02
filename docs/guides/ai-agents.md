@@ -63,21 +63,23 @@ produced it.
 ## Install the skill
 
 The same guidance ships as an agent skill, so a repository that tests an LSP
-server can install it instead of retyping a block:
+server can install it instead of retyping a block. The skill lives in
+[phillarmonic/ai-skills](https://github.com/phillarmonic/ai-skills/tree/master/skills/lspdev)
+and [Repertoire](https://phillarmonic.github.io/repertoire-ai/) installs it
+into every agent you use and pins it with a lockfile you commit:
 
 ```bash
 repertoire add lspdev --catalog phillarmonic
 ```
 
-The skill carries the CLI contract this page summarizes — target selection,
-the JSON envelope, and every exit class — plus the scenario format and
-markers, the conformance rule families and SARIF output, troubleshooting for
-the common failures, and copyable assets: `lspdev.toml` profiles (including
-drun and POG examples), smoke, hover, diagnostics, and autofix suites with
-golden files, and a GitHub Actions workflow that writes SARIF. It also
-installs an `AGENTS.md` pointer that tells an agent to reach for `lspdev`
-before hand-rolling a protocol client. Read the skill itself at
-<https://github.com/phillarmonic/ai-skills/tree/main/skills/lspdev>.
+The skill carries what this page summarizes: target selection, the JSON
+envelope, and every exit class. It adds the scenario format and markers, the
+conformance rule families and SARIF output, troubleshooting for the common
+failures, and copyable assets: `lspdev.toml` profiles (including drun and POG
+examples), smoke, hover, diagnostics, and autofix suites with golden files, and
+a GitHub Actions workflow that writes SARIF. It also installs an `AGENTS.md`
+pointer that tells an agent to reach for `lspdev` instead of hand-rolling a
+protocol client.
 
 ## Put it in the instructions
 
