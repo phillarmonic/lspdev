@@ -20,7 +20,9 @@ import (
 
 // Expand turns the command's arguments into suite files: a file as is,
 // and a directory as every .yaml, .yml, and .json file directly in it,
-// sorted.
+// sorted. A file in a directory that holds a server snapshot rather than a
+// suite is skipped, so a baseline kept beside the suites does not stop the
+// run; naming one as an argument still reports what it is.
 func Expand(args []string) ([]string, error) {
 	var files []string
 	for _, a := range args {
@@ -36,17 +38,32 @@ func Expand(args []string) ([]string, error) {
 		if err != nil {
 			return nil, errclass.Usage{Err: err, Msg: "suite directory"}
 		}
-		var found []string
+		var found, snapshots []string
 		for _, e := range entries {
 			switch strings.ToLower(filepath.Ext(e.Name())) {
 			case ".yaml", ".yml", ".json":
-				if e.Type().IsRegular() {
-					found = append(found, filepath.Join(a, e.Name()))
+				if !e.Type().IsRegular() {
+					continue
 				}
+				p := filepath.Join(a, e.Name())
+				// #nosec G304 -- a suite or snapshot in the directory the user named
+				b, err := os.ReadFile(p)
+				if err == nil && schema.IsSnapshot(b) {
+					snapshots = append(snapshots, p)
+					continue
+				}
+				found = append(found, p)
 			}
 		}
 		if len(found) == 0 {
-			return nil, errclass.Usage{Msg: a + " holds no .yaml, .yml, or .json suite"}
+			switch len(snapshots) {
+			case 0:
+				return nil, errclass.Usage{Msg: a + " holds no .yaml, .yml, or .json suite"}
+			case 1:
+				return nil, errclass.Usage{Msg: a + " holds no suite; " + snapshots[0] + " is a server snapshot, not a scenario suite"}
+			default:
+				return nil, errclass.Usage{Msg: a + " holds no suite; these are server snapshots, not scenario suites: " + strings.Join(snapshots, ", ")}
+			}
 		}
 		slices.Sort(found)
 		files = append(files, found...)

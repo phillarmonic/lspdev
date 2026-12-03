@@ -68,6 +68,41 @@ func TestLoadFromBytesSkipsTheDirectory(t *testing.T) {
 	}
 }
 
+// A snapshot written beside the suites is a server's interface, not a
+// suite, and says so instead of listing every unknown field.
+func TestSnapshotIsNotASuite(t *testing.T) {
+	snapshot := []byte("{\"schema_version\": 1, \"capabilities\": {}, \"client\": \"vscode\", \"spec\": \"3.17\"}")
+	if !IsSnapshot(snapshot) {
+		t.Fatal("a snapshot document was not recognised")
+	}
+	_, err := Load(snapshot, "baseline.json")
+	if err == nil || !strings.Contains(err.Error(), "server snapshot") {
+		t.Fatalf("%v", err)
+	}
+	suite := []byte("{\"schema_version\": 1, \"name\": \"x\", \"target\": {\"profile\": \"lab\"}, \"cases\": []}")
+	if IsSnapshot(suite) {
+		t.Fatal("a suite was read as a snapshot")
+	}
+}
+
+// target.cwd is expanded like the rest of the target, so a suite can name
+// the case's workspace instead of counting parent directories.
+func TestTargetCwdTakesReferences(t *testing.T) {
+	src := func(cwd string) []byte {
+		return []byte("{\"schema_version\": 1, \"name\": \"x\"," +
+			" \"target\": {\"command\": [\"s\"], \"cwd\": \"" + cwd + "\"}," +
+			" \"workspace\": {\"files\": {\"a.lab\": \"x\"}}," +
+			" \"cases\": [{\"name\": \"c\", \"steps\": [{\"hover\": {\"doc\": \"a.lab\", \"at\": {\"line\": 0, \"character\": 0}}}]}]}")
+	}
+	if _, err := Load(src("${root_path}"), "cwd.json"); err != nil {
+		t.Fatal(err)
+	}
+	_, err := Load(src("${nope}"), "cwd.json")
+	if err == nil || !strings.Contains(err.Error(), "/target/cwd: ${nope} is not a variable") {
+		t.Fatalf("%v", err)
+	}
+}
+
 func TestReferencesHonourTheEscape(t *testing.T) {
 	got := References("${a} $${b} ${secrets.c}${d}")
 	if !slices.Equal(got, []string{"a", "secrets.c", "d"}) {

@@ -52,7 +52,7 @@ func Start(ctx context.Context, spec Spec) (*Proc, error) {
 	pipes.closeChild()
 	if startErr != nil {
 		pipes.closeParent()
-		return nil, connErr("start", startErr, "")
+		return nil, connErr("start", inDir(startErr, spec.Dir), "")
 	}
 	if err := p.sys.attach(cmd.Process); err != nil {
 		_ = p.sys.killTree(cmd.Process)

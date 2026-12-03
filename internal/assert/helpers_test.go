@@ -54,6 +54,13 @@ func (d docs) Range(doc string, ref schema.RangeRef) (document.Range, error) {
 
 func (d docs) Files() (map[string]string, error) { return maps.Clone(d.texts), nil }
 
+// IsPosition reports a {|name} position marker, so a failed range
+// assertion can name that mistake.
+func (d docs) IsPosition(doc, name string) bool {
+	f, ok := d.fx[doc]
+	return ok && f.IsPosition(name)
+}
+
 func (d docs) Text(doc string) (string, error) {
 	t, ok := d.texts[doc]
 	if !ok {

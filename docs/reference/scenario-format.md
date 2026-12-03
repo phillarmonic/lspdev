@@ -138,9 +138,13 @@ target:
   tcp: 127.0.0.1:9257       # a server that is already listening
 ```
 
-`cwd` and `env` only apply to `command`. A relative `cwd` is relative to
-the suite file. A [profile](config.md) carries its own command, transport,
-and settings.
+`cwd` and `env` only apply to `command`. The server starts in the suite
+file's directory, so a relative path in `command` is relative to the
+suite, and a relative `cwd` is relative to the same place. `cwd` may
+use `${...}` references (see [Variables and
+secrets](#variables-and-secrets)), so `cwd: ${root_path}` starts the
+server in the case's own workspace copy. A [profile](config.md) carries
+its own command, transport, and settings.
 
 ## Matrices
 
@@ -228,7 +232,9 @@ range: {find: "x + z"}           # the span of the match
 
 A position marker used as a range gives an empty range there, which is
 what a code action at the cursor wants. A range marker used as a position
-gives the start of the range.
+gives the start of the range. A `range` assertion that compares such an
+empty range fails with a hint naming the position marker, because the span
+is usually what was meant.
 
 ## Variables and secrets
 

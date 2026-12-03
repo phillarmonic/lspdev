@@ -39,7 +39,9 @@ lab sync (suites/lab-sync.yaml)
 
 lspdev loads every suite before it starts anything. A suite with a
 problem stops the run with class 2, listing every problem, and no server
-starts.
+starts. A file in a directory that holds a server snapshot rather than a
+suite is skipped, so a baseline can live beside the suites; naming that
+file as an argument says what it is.
 
 ```mermaid
 flowchart TD
@@ -102,8 +104,12 @@ relative to the suite.
 
 ## Output
 
-Text is the default. JSON writes one envelope holding every suite, case,
-step, and assertion result, on success and on failure alike:
+Text is the default. A suite that ran more than one cell names the
+matrix in its header line, after the suite's name and file: `5 cases × 4
+cells`. Cases that errored the same way, such as every case of a suite
+whose server never started, are printed once with a count.
+JSON writes one envelope holding every suite, case, step, and assertion
+result, on success and on failure alike:
 
 ```json
 {"ok":false,"command":"test","error":"wrong hover [vscode@3.17]: step 2 (request): 1 assertion(s) failed","class":"assertion","exit_code":30,"result":{"suites":[...],"counts":{"passed":3,"failed":1,"errored":0,"skipped":0}}}

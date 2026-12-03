@@ -123,7 +123,10 @@ properties carry its `clientProfile` and `spec`.
     `node_modules`, `target`, and `__pycache__` are skipped, and so are
     binary files and files over 512 KiB. The `--root` server flag names
     the workspace too when `--workspace` is not given; giving both with
-    different directories is a usage error.
+    different directories is a usage error, and the message names both
+    paths. The same directory spelt two ways, such as a relative
+    `--workspace` and the absolute root a profile resolves to, counts as
+    one directory.
 
 `--include GLOB`
 :   Only open files whose name or slash path relative to the workspace

@@ -3,6 +3,7 @@ package runner_test
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -61,6 +62,9 @@ func TestLabSyncSuitePassesAcrossTheMatrix(t *testing.T) {
 	if err := r.Err(); err != nil {
 		t.Fatalf("%v\n%s", err, out)
 	}
+	if !strings.Contains(out, "5 cases × 4 cells = 20 runs") {
+		t.Errorf("the report does not summarise the matrix:\n%s", out)
+	}
 	// Four cells, four runnable cases and one skipped in each.
 	if want := (runner.Counts{Passed: 16, Skipped: 4}); r.Counts != want {
 		t.Errorf("counts %+v, want %+v\n%s", r.Counts, want, out)
@@ -73,6 +77,46 @@ func TestLabSyncSuitePassesAcrossTheMatrix(t *testing.T) {
 		if !cells[cell] {
 			t.Errorf("no case ran as %s", cell)
 		}
+	}
+}
+
+// target.cwd is expanded, so a suite names the case's workspace rather
+// than counting parent directories; an unexpanded reference cannot start
+// the server at all.
+func TestTargetCwdTakesBuiltins(t *testing.T) {
+	src := fmt.Sprintf("{\"schema_version\": 1, \"name\": \"cwd\","+
+		" \"target\": {\"command\": [%q], \"cwd\": \"${root_path}\"},"+
+		" \"workspace\": {\"files\": {\"main.lab\": \"let x = 1\\n\"}},"+
+		" \"cases\": [{\"name\": \"starts in the workspace\", \"steps\": [{\"open\": {\"doc\": \"main.lab\"}}]}]}",
+		testkit.LabLSP(t))
+	s, err := schema.Load([]byte(src), "cwd.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := run(t, s, runner.Options{Clients: []string{"vscode"}, Specs: []string{"3.17"}})
+	if err := r.Err(); err != nil {
+		t.Fatalf("%v\n%s", err, human(t, r))
+	}
+}
+
+// One broken server must not fill the report with the same line for every
+// case of the matrix.
+func TestHumanCollapsesRepeatedErrors(t *testing.T) {
+	var cases []*runner.Case
+	for i := range 5 {
+		cases = append(cases, &runner.Case{
+			Name: fmt.Sprintf("case %d", i), Client: "vscode", Spec: "3.17",
+			Status: runner.Errored, Reason: "process start: fork/exec ./bin/server: no such file or directory",
+		})
+	}
+	r := &runner.Result{}
+	r.Add(&runner.Suite{Name: "s", File: "s.yaml", Cases: cases})
+	out := human(t, r)
+	if n := strings.Count(out, "process start"); n != 1 {
+		t.Errorf("the error printed %d times:\n%s", n, out)
+	}
+	if !strings.Contains(out, "and 4 more cases with the same error") {
+		t.Errorf("%s", out)
 	}
 }
 

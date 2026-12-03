@@ -46,6 +46,9 @@ func load(data []byte, source, dir string) (*Suite, error) {
 	if err != nil {
 		return nil, fail(Issue{Path: "/", Message: "parse: " + err.Error()})
 	}
+	if isSnapshotTree(tree) {
+		return nil, fail(Issue{Path: "/", Message: "this is a server snapshot, not a scenario suite; compare it with lspdev diff, or move it out of the suite directory"})
+	}
 	var issues []Issue
 	walk("", tree, reflect.TypeFor[Suite](), &issues)
 	if len(issues) > 0 {
@@ -65,6 +68,28 @@ func load(data []byte, source, dir string) (*Suite, error) {
 		return nil, fail(issues...)
 	}
 	return s, nil
+}
+
+// IsSnapshot reports a document in the shape lspdev snapshot writes: a
+// server's interface. A suite directory may hold one beside its suites, so
+// lspdev test skips it rather than reading it as a suite.
+func IsSnapshot(data []byte) bool {
+	tree, err := decodeTree(data)
+	return err == nil && isSnapshotTree(tree)
+}
+
+// isSnapshotTree reports a decoded document that holds a snapshot's
+// capabilities and none of the keys that make a document a suite. Both
+// carry schema_version, so the capabilities key is what tells them apart.
+func isSnapshotTree(tree any) bool {
+	obj, ok := tree.(map[string]any)
+	if !ok {
+		return false
+	}
+	_, capabilities := obj["capabilities"]
+	_, cases := obj["cases"]
+	_, target := obj["target"]
+	return capabilities && !cases && !target
 }
 
 var errEmpty = errors.New("document is empty")

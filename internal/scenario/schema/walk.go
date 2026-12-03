@@ -29,6 +29,13 @@ var forbiddenKeys = map[string]string{
 	"run":        "run is not a step operation; see the operations in the scenario format reference",
 }
 
+// misplacedMatchers are values written under the matcher's own name
+// instead of beside it. count is an integer next to path, not a matcher
+// object of its own, and the shape is easy to guess wrong.
+var misplacedMatchers = map[string]string{
+	"count": "count is an integer beside path, as in {path: \"$\", count: 1}",
+}
+
 var (
 	rawType      = reflect.TypeFor[jsontext.Value]()
 	positionType = reflect.TypeFor[PositionRef]()
@@ -146,6 +153,12 @@ func walkObject(path string, v any, t reflect.Type, issues *[]Issue) {
 		if !known {
 			*issues = append(*issues, Issue{Path: child, Message: "unknown field" + suggest(k, fields)})
 			continue
+		}
+		if msg, misplaced := misplacedMatchers[k]; misplaced {
+			if _, isObject := obj[k].(map[string]any); isObject {
+				*issues = append(*issues, Issue{Path: child, Message: msg})
+				continue
+			}
 		}
 		walk(child, obj[k], ft, issues)
 	}

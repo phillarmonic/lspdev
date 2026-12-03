@@ -107,6 +107,13 @@ func (f *Fixture) Names() []string {
 	return out
 }
 
+// IsPosition reports a {|name} position marker. A range name returns
+// false: it names a span, even when the span is empty.
+func (f *Fixture) IsPosition(name string) bool {
+	_, ok := f.positions[name]
+	return ok
+}
+
 // Position returns a named position in enc. A range name returns its start.
 func (f *Fixture) Position(name string, enc document.Encoding) (document.Position, error) {
 	if off, ok := f.positions[name]; ok {

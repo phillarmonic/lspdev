@@ -1,6 +1,9 @@
 package cli_test
 
 import (
+	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -53,6 +56,25 @@ func TestCheckUsage(t *testing.T) {
 		if code, _, errOut := run(args...); code != 2 {
 			t.Errorf("%v: code %d stderr %s", args, code, errOut)
 		}
+	}
+}
+
+// A profile's root is resolved to an absolute path against its config
+// file, while --workspace stays as typed, so the same directory spelt two
+// ways must still be one directory.
+func TestCheckAcceptsTheSameDirectorySpeltTwoWays(t *testing.T) {
+	abs, err := filepath.Abs(checkWorkspace)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg := filepath.Join(t.TempDir(), "lspdev.toml")
+	body := fmt.Sprintf("version = 1\n\n[profiles.lab]\ncommand = [%q]\nroot = %q\n", testkit.LabLSP(t), abs)
+	if err := os.WriteFile(cfg, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	code, out, errOut := run("check", "--config", cfg, "--profile", "lab", "--workspace", checkWorkspace)
+	if code != 0 || !strings.Contains(out, "2 files") {
+		t.Fatalf("code %d stderr %s\n%s", code, errOut, out)
 	}
 }
 

@@ -317,6 +317,13 @@ func (d caseDocs) Range(doc string, ref schema.RangeRef) (document.Range, error)
 	return d.c.ws.rangeOf(doc, ref, d.c.enc)
 }
 
+// IsPosition reports a {|name} position marker, so a failed range
+// assertion can name a position marker compared as a range.
+func (d caseDocs) IsPosition(doc, name string) bool {
+	f, err := d.c.ws.fixture(doc)
+	return err == nil && f.IsPosition(name)
+}
+
 // Files is the workspace as the client holds it now, edits included.
 func (d caseDocs) Files() (map[string]string, error) {
 	out := map[string]string{}

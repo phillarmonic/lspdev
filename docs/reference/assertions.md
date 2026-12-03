@@ -57,6 +57,21 @@ which may be empty. `count` on `$.items[*].label` counts the labels.
 | `schema` | The value validates against a JSON Schema, given inline or as a file path relative to the suite. |
 | `range` | The value is an LSP range equal to the marker or anchor. `path` defaults to `$.range`. |
 
+Every generic matcher reads its value at `path`, and `path` sits beside
+the matcher rather than inside it:
+
+```yaml
+- path: $.items[*].label      # count what the wildcard path matched
+  count: 2
+- path: $.contents.value      # the text contains this substring
+  contains: "let x = 1"
+- path: $                     # the whole result is null
+  equals: null
+```
+
+`count: {path: "$", value: 1}` is not a shape the loader reads: it
+reports that `count` is an integer beside `path`.
+
 `subset` matches array elements as a whole, so two expected elements can
 never be satisfied by the same actual one. Even when the first expected
 element could take any of several actual ones, the matcher finds an

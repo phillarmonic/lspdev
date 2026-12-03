@@ -1,6 +1,8 @@
 package process
 
 import (
+	"fmt"
+	"path/filepath"
 	"strings"
 
 	"github.com/phillarmonic/lspdev/internal/errclass"
@@ -26,4 +28,17 @@ func (e *Error) Unwrap() error { return e.Err }
 
 func connErr(op string, err error, stderr string) error {
 	return errclass.Connection{Err: &Error{Op: op, Err: err, Stderr: stderr}}
+}
+
+// inDir names the directory a child could not start in, so a relative
+// argv entry that does not resolve says where lspdev looked for it. The
+// path is absolute, because "." says nothing about where that was.
+func inDir(err error, dir string) error {
+	if dir == "" {
+		return err
+	}
+	if abs, aerr := filepath.Abs(dir); aerr == nil {
+		dir = abs
+	}
+	return fmt.Errorf("%w (working directory %s)", err, dir)
 }

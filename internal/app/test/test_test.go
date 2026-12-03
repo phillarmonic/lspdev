@@ -3,6 +3,7 @@ package test_test
 import (
 	"bytes"
 	"context"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -35,6 +36,29 @@ func TestExpand(t *testing.T) {
 		if _, err := apptest.Expand(args); errclass.ExitCode(err) != errclass.ExitUsage {
 			t.Errorf("%v: %v", args, err)
 		}
+	}
+}
+
+// A snapshot kept beside the suites is not a suite: a directory load skips
+// it, and naming it says what it is.
+func TestExpandSkipsASnapshotBesideTheSuites(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "baseline.json"), []byte("{\"schema_version\": 1, \"capabilities\": {}}"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "suite.yaml"), []byte("name: x\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	files, err := apptest.Expand([]string{dir})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(files) != 1 || filepath.Base(files[0]) != "suite.yaml" {
+		t.Fatalf("expanded to %v", files)
+	}
+	_, err = apptest.Run(context.Background(), []string{filepath.Join(dir, "baseline.json")}, runner.Options{})
+	if err == nil || !strings.Contains(err.Error(), "server snapshot") {
+		t.Fatalf("naming a snapshot: %v", err)
 	}
 }
 

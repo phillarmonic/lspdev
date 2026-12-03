@@ -3,13 +3,14 @@ package runner
 import (
 	"fmt"
 	"io"
+	"slices"
 	"strings"
 	"time"
 )
 
 // Human writes a run for a terminal:
 //
-//	lab sync (testdata/scenarios/valid/lab-sync.yaml)
+//	lab sync (testdata/scenarios/valid/lab-sync.yaml): 5 cases × 4 cells = 20 runs
 //	  PASS  open and read diagnostics [vscode@3.17] 41ms
 //	  FAIL  hover [minimal@3.18] 12ms
 //	        step 2 (request): 1 assertion(s) failed
@@ -25,14 +26,60 @@ func (r *Result) Human(w io.Writer) error {
 		if i > 0 {
 			b.WriteString("\n")
 		}
-		fmt.Fprintf(&b, "%s (%s)\n", s.Name, s.File)
-		for _, c := range s.Cases {
-			writeCase(&b, c)
-		}
+		fmt.Fprintf(&b, "%s (%s)%s\n", s.Name, s.File, s.matrix())
+		writeCases(&b, s.Cases)
 	}
 	fmt.Fprintf(&b, "\n%s\n", r.Counts.summary())
 	_, err := io.WriteString(w, b.String())
 	return err
+}
+
+// matrix says how many cases the run had and how many cells each ran in,
+// so the size of a matrix is visible in the report.
+func (s *Suite) matrix() string {
+	var clients, specs []string
+	names := map[string]bool{}
+	for _, c := range s.Cases {
+		names[c.Name] = true
+		clients, specs = addOnce(clients, c.Client), addOnce(specs, c.Spec)
+	}
+	runs := len(clients) * len(specs)
+	if runs <= 1 {
+		return ""
+	}
+	noun := "cases"
+	if len(names) == 1 {
+		noun = "case"
+	}
+	return fmt.Sprintf(": %d %s × %d cells = %d runs", len(names), noun, runs, len(s.Cases))
+}
+
+func addOnce(list []string, v string) []string {
+	if slices.Contains(list, v) {
+		return list
+	}
+	return append(list, v)
+}
+
+// writeCases prints every case, and prints a run of cases that errored the
+// same way once, with a count, so one broken server does not fill the
+// report with the same line.
+func writeCases(b *strings.Builder, cases []*Case) {
+	for i := 0; i < len(cases); i++ {
+		writeCase(b, cases[i])
+		same := 0
+		for cases[i].Status == Errored && i+same+1 < len(cases) && sameError(cases[i+same+1], cases[i]) {
+			same++
+		}
+		if same > 0 {
+			fmt.Fprintf(b, "        ... and %d more cases with the same error\n", same)
+			i += same
+		}
+	}
+}
+
+func sameError(a, b *Case) bool {
+	return a.Status == Errored && b.Status == Errored && a.Reason == b.Reason
 }
 
 var labels = map[Status]string{Passed: "PASS", Failed: "FAIL", Errored: "ERROR", Skipped: "SKIP"}
