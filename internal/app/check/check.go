@@ -190,6 +190,7 @@ func (r *Result) SARIF(toolVersion string) *sarif.Log {
 		}
 		run.Properties["clientProfile"] = c.Client
 		run.Properties["spec"] = c.Spec
+		run.AutomationDetails = &sarif.AutomationDetails{ID: "lspdev/" + c.Client + "/" + c.Spec}
 		if log == nil {
 			log = l
 			continue

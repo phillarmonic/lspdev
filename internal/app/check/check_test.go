@@ -29,6 +29,35 @@ func run(t *testing.T, cells []clientprofile.Cell, opts check.Options, faults ..
 	return check.Run(t.Context(), session.Target{Argv: argv}, cells, opts)
 }
 
+// TestSARIFGivesEveryCellItsOwnCategory pins the code-scanning category. A log
+// with several runs uploads only when no two runs share an automationDetails
+// id, so each cell must name itself.
+func TestSARIFGivesEveryCellItsOwnCategory(t *testing.T) {
+	r := &check.Result{Cells: []*check.Cell{
+		{Client: "vscode", Spec: "3.17", Report: &engine.Report{}},
+		{Client: "vscode", Spec: "3.18", Report: &engine.Report{}},
+		{Client: "minimal", Spec: "3.17", Report: &engine.Report{}},
+	}}
+	log := r.SARIF("0.0.0")
+	if len(log.Runs) != len(r.Cells) {
+		t.Fatalf("%d runs for %d cells", len(log.Runs), len(r.Cells))
+	}
+	seen := map[string]bool{}
+	for i, run := range log.Runs {
+		if run.AutomationDetails == nil {
+			t.Fatalf("run %d has no category", i)
+		}
+		id := run.AutomationDetails.ID
+		if want := "lspdev/" + r.Cells[i].Client + "/" + r.Cells[i].Spec; id != want {
+			t.Errorf("run %d category = %q, want %q", i, id, want)
+		}
+		if seen[id] {
+			t.Errorf("category %q repeats", id)
+		}
+		seen[id] = true
+	}
+}
+
 func TestCleanLabExercisesEveryAdvertisedCapability(t *testing.T) {
 	cells, err := clientprofile.Matrix([]string{"vscode", "minimal"}, []string{"all"})
 	if err != nil {
