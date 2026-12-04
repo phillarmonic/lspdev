@@ -2,6 +2,10 @@ name: CI
 
 on:
   push:
+    # Branches only. A release tag points at a commit that either passed here
+    # or is checked by the release workflow before it publishes, so a tag must
+    # not start a second matrix.
+    branches: ['**']
   pull_request:
     # ready_for_review is not a default type. A draft skips the matrix below,
     # so the event has to be named for marking it ready to start one.
