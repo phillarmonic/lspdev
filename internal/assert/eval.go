@@ -245,11 +245,26 @@ func evalRange(a *schema.Assertion, ctx *Context) Result {
 		return fail("range", path, "%s is not a range", compact(v))
 	}
 	if got != want {
-		r := fail("range", path, "expected %s, got %s", want, got)
+		r := fail("range", path, "expected %s, got %s%s", want, got, markerHint(a.Range, want, ctx))
 		r.Expected, r.Actual = want, got
 		return r
 	}
 	return pass("range", path)
+}
+
+// markerHint names the likely mistake behind a range that a marker made
+// empty: a position marker compared as a range. A code action at the
+// cursor wants an empty range, so it stays allowed everywhere a range
+// operand is taken; only a mismatch says so.
+func markerHint(r *schema.RangeRef, want document.Range, ctx *Context) string {
+	if r == nil || r.Marker == "" || want.Start != want.End {
+		return ""
+	}
+	pm, ok := ctx.Docs.(PositionMarker)
+	if !ok || !pm.IsPosition(ctx.Doc, r.Marker) {
+		return ""
+	}
+	return fmt.Sprintf(" (%q is a position marker, so the range is empty; write a range marker for the span)", r.Marker)
 }
 
 // asRange reads an LSP Range from decoded JSON.

@@ -16,7 +16,7 @@ lspdev version
 ```
 
 Pin a version in CI instead of `@latest`, for example
-`@v0.1.0`, so a new release never changes a passing build.
+`@v0.2.0`, so a new release never changes a passing build.
 
 ## From a checkout
 

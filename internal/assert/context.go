@@ -22,6 +22,13 @@ type Docs interface {
 	Files() (map[string]string, error)
 }
 
+// PositionMarker is what a Docs also implements when it can say whether a
+// marker name is a {|name} position rather than a {[name} ... {name]}
+// range, so a failed range assertion can name that mistake.
+type PositionMarker interface {
+	IsPosition(doc, name string) bool
+}
+
 // Context is everything an assertion may look at.
 type Context struct {
 	// Result is the step's result, decoded into maps, slices, strings,

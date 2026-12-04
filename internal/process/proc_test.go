@@ -37,6 +37,25 @@ func TestStartMissingCommandIsUsage(t *testing.T) {
 	}
 }
 
+// A relative argv entry that does not exist names the directory lspdev
+// looked in, so a suite's target.cwd is never a guess.
+func TestStartFailureNamesTheWorkingDirectory(t *testing.T) {
+	dir := t.TempDir()
+	_, err := Start(t.Context(), Spec{Argv: []string{"./no-such-server"}, Dir: dir})
+	if errclass.ExitCode(err) != errclass.ExitConnection || !strings.Contains(err.Error(), dir) {
+		t.Fatalf("exit %d, err %v", errclass.ExitCode(err), err)
+	}
+	// A relative cwd reports where it resolved to, not ".".
+	_, err = Start(t.Context(), Spec{Argv: []string{"./no-such-server"}, Dir: "."})
+	wd, werr := os.Getwd()
+	if werr != nil {
+		t.Fatal(werr)
+	}
+	if !strings.Contains(err.Error(), wd) {
+		t.Fatalf("relative cwd: %v", err)
+	}
+}
+
 func TestCwd(t *testing.T) {
 	dir := t.TempDir()
 	spec := helperSpec(t, "cwd")

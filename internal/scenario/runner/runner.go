@@ -178,9 +178,11 @@ func (r *suiteRun) target(vals values, root string) (session.Target, error) {
 		for _, a := range st.Command {
 			t.Argv = append(t.Argv, vals.expand(a))
 		}
+		// The server starts in the suite's directory unless cwd says
+		// otherwise, so a relative argv entry is relative to the suite.
 		t.Dir = r.s.Dir
 		if st.CWD != "" {
-			t.Dir = st.CWD
+			t.Dir = vals.expand(st.CWD)
 			if !filepath.IsAbs(t.Dir) {
 				t.Dir = filepath.Join(r.s.Dir, t.Dir)
 			}

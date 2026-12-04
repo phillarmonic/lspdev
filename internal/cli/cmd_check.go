@@ -3,6 +3,7 @@ package cli
 import (
 	"errors"
 	"flag"
+	"fmt"
 	"path/filepath"
 	"time"
 
@@ -91,7 +92,10 @@ func runCheck(env *Env) error {
 
 // checkWorkspace picks the directory check opens files from. check's
 // workspace is also its root, so a root from --root or the profile stands
-// in for an absent --workspace, and two different ones are refused.
+// in for an absent --workspace, and two that name different directories
+// are refused. A profile's root is resolved to an absolute path against
+// its config file, so both sides are compared as absolute paths: the same
+// directory spelt two ways is one directory.
 func checkWorkspace(fs *flag.FlagSet, workspace, root string) (string, error) {
 	set := false
 	fs.Visit(func(f *flag.Flag) { set = set || f.Name == "workspace" })
@@ -100,10 +104,32 @@ func checkWorkspace(fs *flag.FlagSet, workspace, root string) (string, error) {
 		return workspace, nil
 	case !set:
 		return root, nil
-	case filepath.Clean(root) != filepath.Clean(workspace):
-		return "", errclass.Usage{Msg: "check opens files from its workspace root: give --workspace or --root, not two different directories"}
 	}
-	return workspace, nil
+	w, r := absPath(workspace), absPath(root)
+	if sameDir(w, r) {
+		return workspace, nil
+	}
+	return "", errclass.Usage{Msg: fmt.Sprintf("check opens files from its workspace root: --workspace names %s, and the root names %s; give one, or point both at the same directory", w, r)}
+}
+
+// absPath makes a directory absolute for comparison; a path that cannot be
+// made absolute is compared as it is.
+func absPath(p string) string {
+	if abs, err := filepath.Abs(p); err == nil {
+		return abs
+	}
+	return filepath.Clean(p)
+}
+
+// sameDir reports whether two absolute paths name the same directory,
+// resolving symlinks such as macOS's /tmp.
+func sameDir(a, b string) bool {
+	if a == b {
+		return true
+	}
+	ra, aerr := filepath.EvalSymlinks(a)
+	rb, berr := filepath.EvalSymlinks(b)
+	return aerr == nil && berr == nil && ra == rb
 }
 
 // checkFormat resolves check's own --format over the global one.

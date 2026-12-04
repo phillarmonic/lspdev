@@ -35,6 +35,7 @@ func (v *validator) interpolations() {
 		v.interp(joinPointer("/target/env", k), t.Env[k], nil)
 	}
 	v.interp("/target/tcp", t.TCP, nil)
+	v.interp("/target/cwd", t.CWD, nil)
 	v.interp("/settings", string(v.s.Settings), nil)
 	v.interp("/init_options", string(v.s.InitOptions), nil)
 	for _, k := range sortedKeys(v.s.Variables) {

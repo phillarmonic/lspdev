@@ -8,6 +8,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+### Fixed
+
+## [0.2.0] - 2026-12-04
+
+### Added
+
+- A `test` directory load skips a file that is a server snapshot rather than a suite, so a baseline kept beside the suites no longer stops the run. Naming a snapshot still fails, and now says what the file is.
+- `target.cwd` takes `${...}` references like the rest of the target, and a server that cannot start names the working directory lspdev launched it in.
+- The `test` report header names the matrix a suite ran (`5 cases × 4 cells = 20 runs`), and cases that errored the same way are printed once with a count.
+
+### Fixed
+
+- `check --workspace DIR` with a profile whose `root` resolves to the same directory no longer fails: the two are compared as absolute paths, and a real mismatch names both.
+- A failed `range` assertion whose marker is a `{|name}` position now says the range is empty because the marker is a position, instead of only printing the two ranges.
+- The loader explains a `count` written as an object (`count: {path: "$", value: 1}`) instead of reporting that it must be an integer.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added
@@ -32,5 +48,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Waiting for push diagnostics now settles when the server publishes without a `version`.
 - File URIs with Windows drive letters (including an encoded `c%3A`), UNC shares, spaces, and non-ASCII names now round-trip on every platform, and location assertions treat drive-letter case and encoding as equal.
 
-[Unreleased]: https://github.com/phillarmonic/lspdev/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/phillarmonic/lspdev/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/phillarmonic/lspdev/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/phillarmonic/lspdev/releases/tag/v0.1.0

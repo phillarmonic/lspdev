@@ -75,6 +75,16 @@ func TestRange(t *testing.T) {
 	expectFail(t, `{"range":"gone"}`, c, `no marker named "gone"`)
 }
 
+// A position marker compared as a range is a zero-width range, so a
+// mismatch against a token span says which marker is the wrong kind.
+func TestRangeOverAPositionMarkerSaysSo(t *testing.T) {
+	c := ctx(t, `{"range": `+rangeJSON(t, "def")+`}`)
+	expectFail(t, `{"range":"x_use"}`, c, `"x_use" is a position marker`, "the range is empty")
+	// The same marker passes against the empty range it names.
+	zero := ctx(t, `{"range": `+rangeJSON(t, "x_use")+`}`)
+	expectPass(t, `{"range":"x_use"}`, zero)
+}
+
 func TestLatencyAndViolations(t *testing.T) {
 	c := ctx(t, "")
 	c.Duration = 120 * time.Millisecond

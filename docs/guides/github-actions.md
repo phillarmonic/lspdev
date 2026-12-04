@@ -33,7 +33,7 @@ jobs:
           go-version: "1.27"
 
       - name: Install lspdev
-        run: go install github.com/phillarmonic/lspdev/cmd/lspdev@v0.1.0
+        run: go install github.com/phillarmonic/lspdev/cmd/lspdev@v0.2.0
 
       - name: Build the server
         run: go build -o bin/my-server ./cmd/my-server
@@ -54,7 +54,7 @@ jobs:
         run: lspdev diff testdata/lsp/baseline.json -- ./bin/my-server
 ```
 
-Replace `v0.1.0` with the version you tested against. Pinning means a new
+Replace `v0.2.0` with the version you tested against. Pinning means a new
 lspdev release, which may add rules, never turns a green build red on its own;
 upgrade on purpose and read the changelog.
 
@@ -68,7 +68,7 @@ Until it ships, download and check the archive by hand:
 ```yaml
       - name: Install lspdev
         run: |
-          version=0.1.0
+          version=0.2.0
           archive=lspdev_${version}_linux_amd64.tar.gz
           base=https://github.com/phillarmonic/lspdev/releases/download/v${version}
           curl -fsSLO "$base/$archive" -O "$base/SHA256SUMS"
