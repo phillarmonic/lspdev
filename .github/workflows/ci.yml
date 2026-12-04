@@ -3,6 +3,9 @@ name: CI
 on:
   push:
   pull_request:
+    # ready_for_review is not a default type. A draft skips the matrix below,
+    # so the event has to be named for marking it ready to start one.
+    types: [opened, synchronize, reopened, ready_for_review]
 
 # A branch push and the pull request for that same branch are the same
 # commit, so they share one group and the later run cancels the earlier one.
@@ -23,6 +26,9 @@ env:
 jobs:
   verify:
     name: ${{ matrix.os }} xdrun ci
+    # A draft pull request is still being written, so the matrix waits until
+    # it is marked ready for review.
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
