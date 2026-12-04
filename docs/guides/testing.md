@@ -189,7 +189,7 @@ log keeps the readable text:
 ```yaml title=".github/workflows/lsp.yml"
 - run: go build -o bin/my-server ./cmd/my-server
 - run: lspdev test --junit lspdev.xml suites/ -- ./bin/my-server --stdio
-- uses: actions/upload-artifact@v4
+- uses: actions/upload-artifact@v7
   if: always()
   with:
     name: lspdev-junit
