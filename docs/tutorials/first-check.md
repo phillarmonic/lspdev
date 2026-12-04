@@ -115,7 +115,8 @@ $ echo $?
 ```
 
 `lsp.sarif` is a SARIF 2.1.0 log with one run per client-profile and LSP
-version cell. This excerpt is trimmed to one result:
+version cell. Each run names itself in `automationDetails.id`, so code
+scanning keeps the cells apart. This excerpt is trimmed to one result:
 
 ```json
 {
@@ -148,6 +149,7 @@ version cell. This excerpt is trimmed to one result:
           }
         }
       ],
+      "automationDetails": {"id": "lspdev/vscode/3.17"},
       "properties": {"clientProfile": "vscode", "spec": "3.17"}
     }
   ]

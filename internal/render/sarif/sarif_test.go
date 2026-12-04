@@ -36,6 +36,19 @@ func TestEmptyLogIsValidShape(t *testing.T) {
 	}
 }
 
+func TestAutomationDetailsMarksTheRun(t *testing.T) {
+	log := sarif.New("lspdev", "", "")
+	log.Runs[0].AutomationDetails = &sarif.AutomationDetails{ID: "lspdev/vscode/3.17"}
+	var b bytes.Buffer
+	if err := log.Write(&b); err != nil {
+		t.Fatal(err)
+	}
+	out := b.String()
+	if !strings.Contains(out, `"automationDetails": {`) || !strings.Contains(out, `"id": "lspdev/vscode/3.17"`) {
+		t.Fatalf("category missing from:\n%s", out)
+	}
+}
+
 func TestResultMembersInSpecOrder(t *testing.T) {
 	log := sarif.New("lspdev", "", "")
 	log.Runs[0].Results = append(log.Runs[0].Results, sarif.Result{

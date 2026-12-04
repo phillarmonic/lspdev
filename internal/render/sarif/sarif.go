@@ -35,9 +35,17 @@ type (
 	Run struct {
 		Tool    Tool     `json:"tool"`
 		Results []Result `json:"results"`
+		// AutomationDetails is the run's category. Code scanning keys a run by
+		// it, so a log with one run per matrix cell names each cell.
+		AutomationDetails *AutomationDetails `json:"automationDetails,omitzero"`
 		// Properties is the run's property bag, such as the client
 		// profile and LSP version a check cell ran with.
 		Properties map[string]any `json:"properties,omitzero"`
+	}
+
+	// AutomationDetails identifies the analysis a run reports.
+	AutomationDetails struct {
+		ID string `json:"id"`
 	}
 
 	// Tool names the analyzer.

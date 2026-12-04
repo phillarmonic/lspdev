@@ -3,6 +3,17 @@ name: CI
 on:
   push:
   pull_request:
+    # ready_for_review is not a default type. A draft skips the matrix below,
+    # so the event has to be named for marking it ready to start one.
+    types: [opened, synchronize, reopened, ready_for_review]
+
+# A branch push and the pull request for that same branch are the same
+# commit, so they share one group and the later run cancels the earlier one.
+# head_ref is set only on a pull_request event; ref_name is the branch on a
+# push, which is what makes the two names collide.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -15,6 +26,9 @@ env:
 jobs:
   verify:
     name: ${{ matrix.os }} xdrun ci
+    # A draft pull request is still being written, so the matrix waits until
+    # it is marked ready for review.
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -25,14 +39,14 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           # The Cache Go build data step below owns the module and build
           # caches. Restoring both here as well puts two archives over the same
           # read-only module files, and tar then fails with File exists.
           cache: false
-      - uses: astral-sh/setup-uv@v10.4.1
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       - name: Set up xdrun

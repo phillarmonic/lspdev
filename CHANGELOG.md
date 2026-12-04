@@ -10,6 +10,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+## [0.2.1] - 2026-12-04
+
+### Added
+
+### Fixed
+
+- `check --format sarif` gives every matrix cell its own run category
+  (`automationDetails.id`, `lspdev/<client>/<spec>`). Code scanning refuses a
+  log whose runs share a category, so a multi-cell check was previously
+  rejected as duplicate runs instead of reaching the viewer.
+
 ## [0.2.0] - 2026-12-04
 
 ### Added
@@ -48,6 +59,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Waiting for push diagnostics now settles when the server publishes without a `version`.
 - File URIs with Windows drive letters (including an encoded `c%3A`), UNC shares, spaces, and non-ASCII names now round-trip on every platform, and location assertions treat drive-letter case and encoding as equal.
 
-[Unreleased]: https://github.com/phillarmonic/lspdev/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/phillarmonic/lspdev/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/phillarmonic/lspdev/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/phillarmonic/lspdev/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/phillarmonic/lspdev/releases/tag/v0.1.0

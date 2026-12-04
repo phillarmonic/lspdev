@@ -86,6 +86,9 @@ For code scanning, write SARIF and upload it:
 lspdev check --format sarif -- ./bin/my-server > lsp.sarif
 ```
 
+Every matrix cell becomes its own SARIF run with a category
+(`automationDetails.id`), so code scanning accepts a multi-cell log.
+
 When a rule fires on something you have decided to live with, allow it
 by ID with `--allow LSP-SEM-008`, or suppress it for some files with the
 [suppression rules](../reference/conformance-rules.md#allow-lists-and-suppression).
