@@ -4,6 +4,14 @@ on:
   push:
   pull_request:
 
+# A branch push and the pull request for that same branch are the same
+# commit, so they share one group and the later run cancels the earlier one.
+# head_ref is set only on a pull_request event; ref_name is the branch on a
+# push, which is what makes the two names collide.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
